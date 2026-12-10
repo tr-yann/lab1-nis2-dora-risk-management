@@ -1,46 +1,27 @@
-# Lab 1: NIS2/DORA-Ready Risk Management & Cross-Framework Control Mapping
+[🇫🇷 Lire en Français](context_fr.md) | 🇬🇧 English Version
 
-🇬🇧 English Version (Scroll down for 🇫🇷 French Version)
+# Context: NIS2/DORA-Ready Risk Management for a French Financial Entity
 
 ## Business Problem
-A French mid-sized financial entity (investment services firm, ~250 employees) falls under both NIS2 and DORA. The firm has no formal risk management framework. The board requires a defensible risk register and control mapping before the next supervisory review.
+A French mid-sized financial entity (investment services firm, ~250 employees, ~€40M revenue) falls under both NIS2 (as an "important entity" in financial sector) and DORA (as a financial entity). The firm has no formal risk management framework. The board requires a defensible risk register and control mapping before the next supervisory review (ACPR/AMF).
 
-## Key Features
-- **30-Risk Register:** Aligned with EBIOS RM and ISO 27005, mapped to ISO 27001 and NIST CSF 2.0.
-- **Automated Compliance Check:** A Python script that scans Terraform state files and maps misconfigurations directly to risks and DORA/NIS2 articles.
-- **Bilingual Documentation:** Full operational runbooks, SoA drafts, and methodology in English and French.
+## Regulatory Constraints
+- **NIS2**: Article 21 (risk management measures), Article 23 (incident reporting)
+- **DORA**: Chapter II (ICT risk management), Chapter IV (third-party risk)
+- **GDPR**: Article 32 (security of processing), Article 35 (DPIA)
+- **ISO 27001:2022**: ISMS requirements, Annex A controls
+- **ISO 27005:2022**: Risk management guidance (model, not method)
+- **EBIOS RM**: ANSSI method (French national standard, instantiation of ISO 27005)
+- **NIST CSF 2.0**: Govern/Identify/Protect/Detect/Respond/Recover functions
 
-## Repository Structure
-- `01-context/`: Business problem and scope.
-- `02-architecture/`: Risk methodology and framework mapping.
-- `03-implementation/`: Python script, YAML register, and dummy Terraform state.
-- `04-operations/`: Maintenance runbook.
-- `05-governance/`: Statement of Applicability (SoA).
-- `06-retrospective/`: Lessons learned.
+## Success Criteria
+1. Risk register with 30+ risks, each scored and owned
+2. Every risk mapped to ISO 27001 Annex A controls and NIST CSF 2.0 functions
+3. NIS2 Article 21 requirements explicitly covered
+4. DORA ICT risk and third-party risk requirements addressed
+5. Automated compliance check script producing gap report
+6. Statement of Applicability (SoA) draft
 
----
-
-<details>
-<summary><b>🇫🇷 Cliquez ici pour lire la version française</b></summary>
-
-<br>
-
-# Lab 1 : Gestion des Risques et Cartographie des Contrôles (Prêt pour NIS2/DORA)
-
-## Le Problème Métier
-Une entité financière française de taille moyenne (société de gestion, ~250 employés) est soumise à la fois à NIS2 et à DORA. L'entreprise ne dispose d'aucun cadre formel de gestion des risques. Le conseil d'administration exige un registre des risques défendable avant la prochaine revue de supervision (ACPR/AMF).
-
-## Fonctionnalités Clés
-- **Registre des 30 Risques :** Aligné sur EBIOS RM et ISO 27005, mappé à l'ISO 27001 et au NIST CSF 2.0.
-- **Vérification Automatisée :** Un script Python qui scanne les fichiers Terraform et relie les erreurs de configuration aux risques et aux articles DORA/NIS2.
-- **Documentation Bilingue :** Runbooks, brouillons de SoA et méthodologies en anglais et en français.
-
-## Structure du Répertoire
-- `01-context/` : Problème métier et périmètre.
-- `02-architecture/` : Méthodologie des risques et mapping des frameworks.
-- `03-implementation/` : Script Python, registre YAML et fichier Terraform de test.
-- `04-operations/` : Runbook de maintenance.
-- `05-governance/` : Déclaration d'Applicabilité (SoA).
-- `06-retrospective/` : Retours d'expérience.
-
-</details>
+## Scope
+- In scope: ICT systems supporting investment services, client data processing, third-party ICT providers
+- Out of scope: physical security (separate workstream), HR security (separate policy)
