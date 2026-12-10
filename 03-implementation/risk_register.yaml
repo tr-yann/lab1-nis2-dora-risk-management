@@ -1,0 +1,523 @@
+# Risk Register: NIS2/DORA-Ready Financial Entity
+# Methodology: EBIOS RM (aligned with ISO 27005)
+# Frameworks: ISO 27001:2022, NIST CSF 2.0, NIS2 Art.21, DORA
+
+risks:
+  # --- IDENTITY & ACCESS MANAGEMENT (IAM) ---
+  - id: RISK-001
+    title: "Unauthorized access to client investment data"
+    threat_source: "External cybercriminal"
+    threat_type: "intentional"
+    asset: "Client data platform"
+    likelihood: 3
+    impact: 4
+    risk_level: 12
+    owner: "CISO"
+    treatment: "reduce"
+    controls:
+      iso27001: ["A.5.15", "A.8.2", "A.8.5", "A.8.16"]
+      nist_csf: ["PR.AA-01", "PR.AA-03", "PR.DS-01", "DE.CM-01"]
+      nis2_art21: ["21(2)(a)", "21(2)(h)"]
+      dora: ["Art.9", "Art.10"]
+    residual_risk: 6
+
+  - id: RISK-002
+    title: "Privileged access misuse by internal administrator"
+    threat_source: "Malicious insider"
+    threat_type: "intentional"
+    asset: "Core banking / investment platform"
+    likelihood: 2
+    impact: 4
+    risk_level: 8
+    owner: "CTO"
+    treatment: "reduce"
+    controls:
+      iso27001: ["A.8.2", "A.8.12", "A.8.15"]
+      nist_csf: ["PR.AA-05", "PR.DS-05", "DE.CM-03"]
+      nis2_art21: ["21(2)(a)", "21(2)(h)"]
+      dora: ["Art.9"]
+    residual_risk: 4
+
+  - id: RISK-003
+    title: "Weak MFA enforcement on remote access"
+    threat_source: "System misconfiguration"
+    threat_type: "unintentional"
+    asset: "VPN / Remote access gateway"
+    likelihood: 3
+    impact: 3
+    risk_level: 9
+    owner: "IT Manager"
+    treatment: "reduce"
+    controls:
+      iso27001: ["A.8.5", "A.8.20"]
+      nist_csf: ["PR.AA-03"]
+      nis2_art21: ["21(2)(a)"]
+      dora: ["Art.9"]
+    residual_risk: 3
+
+  # --- CLOUD & INFRASTRUCTURE ---
+  - id: RISK-004
+    title: "Cloud misconfiguration exposing public S3 storage"
+    threat_source: "Human error"
+    threat_type: "unintentional"
+    asset: "AWS Cloud Environment"
+    likelihood: 3
+    impact: 4
+    risk_level: 12
+    owner: "Cloud Architect"
+    treatment: "reduce"
+    controls:
+      iso27001: ["A.8.9", "A.8.12", "A.8.24"]
+      nist_csf: ["PR.PS-01", "PR.DS-05"]
+      nis2_art21: ["21(2)(h)"]
+      dora: ["Art.9"]
+    residual_risk: 4
+
+  - id: RISK-005
+    title: "Third-party ICT provider failure (cloud outage)"
+    threat_source: "Cloud provider"
+    threat_type: "unintentional"
+    asset: "Cloud infrastructure"
+    likelihood: 2
+    impact: 4
+    risk_level: 8
+    owner: "CISO"
+    treatment: "reduce"
+    controls:
+      iso27001: ["A.5.19", "A.5.20", "A.5.21", "A.5.22"]
+      nist_csf: ["GV.SC-01", "GV.SC-03", "ID.SC-01"]
+      nis2_art21: ["21(2)(d)"]
+      dora: ["Art.28", "Art.29", "Art.30"]
+    residual_risk: 4
+
+  - id: RISK-006
+    title: "Inadequate backup restoration testing"
+    threat_source: "Process gap"
+    threat_type: "unintentional"
+    asset: "Backup infrastructure"
+    likelihood: 3
+    impact: 4
+    risk_level: 12
+    owner: "IT Manager"
+    treatment: "reduce"
+    controls:
+      iso27001: ["A.8.13", "A.8.14"]
+      nist_csf: ["PR.DS-11", "RC.RP-01"]
+      nis2_art21: ["21(2)(c)"]
+      dora: ["Art.11", "Art.12"]
+    residual_risk: 4
+
+  # --- SECURITY OPERATIONS (SECOPS) & INCIDENT RESPONSE ---
+  - id: RISK-007
+    title: "Ransomware attack on core banking system"
+    threat_source: "Ransomware group"
+    threat_type: "intentional"
+    asset: "Core investment platform"
+    likelihood: 3
+    impact: 4
+    risk_level: 12
+    owner: "CTO"
+    treatment: "reduce"
+    controls:
+      iso27001: ["A.8.7", "A.8.13", "A.5.29", "A.5.30"]
+      nist_csf: ["PR.PS-01", "PR.IR-01", "RC.RP-01"]
+      nis2_art21: ["21(2)(b)", "21(2)(c)"]
+      dora: ["Art.11", "Art.12"]
+    residual_risk: 8
+
+  - id: RISK-008
+    title: "DDoS attack on client-facing platform"
+    threat_source: "Hacktivist / Cybercriminal"
+    threat_type: "intentional"
+    asset: "Client web portal"
+    likelihood: 3
+    impact: 3
+    risk_level: 9
+    owner: "CISO"
+    treatment: "reduce"
+    controls:
+      iso27001: ["A.8.20", "A.8.21"]
+      nist_csf: ["PR.IR-01", "PR.PS-02"]
+      nis2_art21: ["21(2)(b)"]
+      dora: ["Art.9"]
+    residual_risk: 4
+
+  - id: RISK-009
+    title: "NIS2 incident reporting failure (missed 24h deadline)"
+    threat_source: "Process gap"
+    threat_type: "unintentional"
+    asset: "Incident response process"
+    likelihood: 3
+    impact: 3
+    risk_level: 9
+    owner: "CISO"
+    treatment: "reduce"
+    controls:
+      iso27001: ["A.5.24", "A.5.25", "A.5.26", "A.5.27"]
+      nist_csf: ["RS.MA-01", "RS.CO-01"]
+      nis2_art21: ["21(2)(b)"]
+      dora: ["Art.17", "Art.18", "Art.19"]
+    residual_risk: 4
+
+  - id: RISK-010
+    title: "Logging gaps preventing incident detection"
+    threat_source: "System misconfiguration"
+    threat_type: "unintentional"
+    asset: "SIEM / Logging infrastructure"
+    likelihood: 3
+    impact: 3
+    risk_level: 9
+    owner: "SOC Manager"
+    treatment: "reduce"
+    controls:
+      iso27001: ["A.8.15", "A.8.16"]
+      nist_csf: ["DE.CM-01", "DE.AE-02"]
+      nis2_art21: ["21(2)(b)"]
+      dora: ["Art.10"]
+    residual_risk: 3
+
+  # --- DATA PROTECTION & PRIVACY (GDPR) ---
+  - id: RISK-011
+    title: "GDPR data breach via unencrypted client data transfer"
+    threat_source: "Insider error"
+    threat_type: "unintentional"
+    asset: "Client personal data"
+    likelihood: 3
+    impact: 3
+    risk_level: 9
+    owner: "DPO"
+    treatment: "reduce"
+    controls:
+      iso27001: ["A.8.12", "A.8.24", "A.5.34"]
+      nist_csf: ["PR.DS-02", "PR.DS-05"]
+      nis2_art21: ["21(2)(h)"]
+      dora: ["Art.9"]
+    residual_risk: 3
+
+  - id: RISK-012
+    title: "Insider data exfiltration (client financial portfolios)"
+    threat_source: "Malicious insider"
+    threat_type: "intentional"
+    asset: "Client personal data"
+    likelihood: 2
+    impact: 4
+    risk_level: 8
+    owner: "CISO"
+    treatment: "reduce"
+    controls:
+      iso27001: ["A.8.12", "A.8.16", "A.5.15"]
+      nist_csf: ["PR.DS-05", "DE.CM-03"]
+      nis2_art21: ["21(2)(h)"]
+      dora: ["Art.9"]
+    residual_risk: 4
+
+  - id: RISK-013
+    title: "Excessive data retention violating GDPR Art.5"
+    threat_source: "Process gap"
+    threat_type: "unintentional"
+    asset: "Client database"
+    likelihood: 3
+    impact: 2
+    risk_level: 6
+    owner: "DPO"
+    treatment: "reduce"
+    controls:
+      iso27001: ["A.5.33", "A.8.10"]
+      nist_csf: ["PR.DS-01"]
+      nis2_art21: ["21(2)(h)"]
+      dora: ["Art.9"]
+    residual_risk: 2
+
+  # --- VULNERABILITY & APP SEC ---
+  - id: RISK-014
+    title: "Unpatched public-facing systems (zero-day)"
+    threat_source: "External cybercriminal"
+    threat_type: "intentional"
+    asset: "Web servers / API gateway"
+    likelihood: 4
+    impact: 3
+    risk_level: 12
+    owner: "IT Manager"
+    treatment: "reduce"
+    controls:
+      iso27001: ["A.8.8", "A.8.20"]
+      nist_csf: ["ID.RA-01", "PR.PS-02"]
+      nis2_art21: ["21(2)(e)"]
+      dora: ["Art.9"]
+    residual_risk: 4
+
+  - id: RISK-015
+    title: "API vulnerability in client portal"
+    threat_source: "External researcher / attacker"
+    threat_type: "intentional"
+    asset: "Client API"
+    likelihood: 3
+    impact: 3
+    risk_level: 9
+    owner: "AppSec Lead"
+    treatment: "reduce"
+    controls:
+      iso27001: ["A.8.25", "A.8.26", "A.8.28"]
+      nist_csf: ["PR.PS-02", "ID.RA-01"]
+      nis2_art21: ["21(2)(e)"]
+      dora: ["Art.9"]
+    residual_risk: 3
+
+  - id: RISK-016
+    title: "Supply chain attack via software dependency"
+    threat_source: "Nation-state / Cybercriminal"
+    threat_type: "intentional"
+    asset: "Software development pipeline"
+    likelihood: 2
+    impact: 4
+    risk_level: 8
+    owner: "CTO"
+    treatment: "reduce"
+    controls:
+      iso27001: ["A.5.19", "A.5.21", "A.8.30"]
+      nist_csf: ["GV.SC-01", "PR.PS-01"]
+      nis2_art21: ["21(2)(d)"]
+      dora: ["Art.28"]
+    residual_risk: 4
+
+  # --- HUMAN FACTORS & PHYSICAL ---
+  - id: RISK-017
+    title: "Phishing leading to credential compromise"
+    threat_source: "External cybercriminal"
+    threat_type: "intentional"
+    asset: "Employee email accounts"
+    likelihood: 4
+    impact: 3
+    risk_level: 12
+    owner: "CISO"
+    treatment: "reduce"
+    controls:
+      iso27001: ["A.6.3", "A.8.7", "A.8.23"]
+      nist_csf: ["PR.AT-01", "PR.PS-01"]
+      nis2_art21: ["21(2)(a)", "21(2)(g)"]
+      dora: ["Art.9"]
+    residual_risk: 4
+
+  - id: RISK-018
+    title: "Social engineering of helpdesk (MFA reset)"
+    threat_source: "External cybercriminal"
+    threat_type: "intentional"
+    asset: "Service desk / Identity provider"
+    likelihood: 3
+    impact: 3
+    risk_level: 9
+    owner: "IT Manager"
+    treatment: "reduce"
+    controls:
+      iso27001: ["A.6.3", "A.8.5", "A.5.15"]
+      nist_csf: ["PR.AT-01", "PR.AA-03"]
+      nis2_art21: ["21(2)(a)", "21(2)(g)"]
+      dora: ["Art.9"]
+    residual_risk: 3
+
+  - id: RISK-019
+    title: "Physical theft of backup media"
+    threat_source: "External thief"
+    threat_type: "intentional"
+    asset: "Backup tapes / drives"
+    likelihood: 2
+    impact: 3
+    risk_level: 6
+    owner: "Facilities Manager"
+    treatment: "reduce"
+    controls:
+      iso27001: ["A.7.1", "A.7.4", "A.7.6"]
+      nist_csf: ["PR.PS-05"]
+      nis2_art21: ["21(2)(h)"]
+      dora: ["Art.9"]
+    residual_risk: 2
+
+  - id: RISK-020
+    title: "Natural disaster affecting primary datacenter"
+    threat_source: "Natural disaster"
+    threat_type: "unintentional"
+    asset: "Primary datacenter"
+    likelihood: 1
+    impact: 4
+    risk_level: 4
+    owner: "COO"
+    treatment: "transfer" # Insurance + DR site
+    controls:
+      iso27001: ["A.5.30", "A.7.5", "A.8.14"]
+      nist_csf: ["PR.IR-04", "RC.RP-01"]
+      nis2_art21: ["21(2)(c)"]
+      dora: ["Art.11", "Art.12"]
+    residual_risk: 3
+
+  # --- GOVERNANCE & THIRD PARTY ---
+  - id: RISK-021
+    title: "Vendor concentration risk (single cloud provider)"
+    threat_source: "Strategic risk"
+    threat_type: "unintentional"
+    asset: "Cloud architecture"
+    likelihood: 3
+    impact: 3
+    risk_level: 9
+    owner: "CTO"
+    treatment: "reduce"
+    controls:
+      iso27001: ["A.5.19", "A.5.22"]
+      nist_csf: ["GV.SC-02", "GV.SC-04"]
+      nis2_art21: ["21(2)(d)"]
+      dora: ["Art.28", "Art.29"]
+    residual_risk: 6
+
+  - id: RISK-022
+    title: "Inadequate ICT vendor due diligence"
+    threat_source: "Process gap"
+    threat_type: "unintentional"
+    asset: "Third-party supply chain"
+    likelihood: 3
+    impact: 3
+    risk_level: 9
+    owner: "Procurement"
+    treatment: "reduce"
+    controls:
+      iso27001: ["A.5.19", "A.5.20"]
+      nist_csf: ["GV.SC-03", "ID.SC-02"]
+      nis2_art21: ["21(2)(d)"]
+      dora: ["Art.28", "Art.30"]
+    residual_risk: 4
+
+  - id: RISK-023
+    title: "Shadow IT (unsanctioned SaaS usage)"
+    threat_source: "Employee behavior"
+    threat_type: "unintentional"
+    asset: "Corporate data"
+    likelihood: 4
+    impact: 3
+    risk_level: 12
+    owner: "CISO"
+    treatment: "reduce"
+    controls:
+      iso27001: ["A.5.9", "A.8.1", "A.8.20"]
+      nist_csf: ["ID.AM-01", "GV.RM-01"]
+      nis2_art21: ["21(2)(a)"]
+      dora: ["Art.9"]
+    residual_risk: 6
+
+  - id: RISK-024
+    title: "Lack of cybersecurity training for board"
+    threat_source: "Process gap"
+    threat_type: "unintentional"
+    asset: "Corporate governance"
+    likelihood: 3
+    impact: 2
+    risk_level: 6
+    owner: "CISO"
+    treatment: "reduce"
+    controls:
+      iso27001: ["A.5.4", "A.6.3"]
+      nist_csf: ["GV.RR-01", "PR.AT-05"]
+      nis2_art21: ["21(2)(g)"]
+      dora: ["Art.5"]
+    residual_risk: 3
+
+  - id: RISK-025
+    title: "Failure to maintain DORA ICT register"
+    threat_source: "Process gap"
+    threat_type: "unintentional"
+    asset: "Compliance documentation"
+    likelihood: 2
+    impact: 3
+    risk_level: 6
+    owner: "Compliance Officer"
+    treatment: "reduce"
+    controls:
+      iso27001: ["A.5.19", "A.5.36"]
+      nist_csf: ["GV.OC-02", "GV.SC-04"]
+      nis2_art21: ["21(2)(d)"]
+      dora: ["Art.28"]
+    residual_risk: 2
+
+  - id: RISK-026
+    title: "Inadequate business continuity plan testing"
+    threat_source: "Process gap"
+    threat_type: "unintentional"
+    asset: "Business operations"
+    likelihood: 3
+    impact: 3
+    risk_level: 9
+    owner: "COO"
+    treatment: "reduce"
+    controls:
+      iso27001: ["A.5.29", "A.5.30"]
+      nist_csf: ["RC.RP-01", "RC.RP-02"]
+      nis2_art21: ["21(2)(c)"]
+      dora: ["Art.11", "Art.12"]
+    residual_risk: 4
+
+  # --- ENCRYPTION & CRYPTOGRAPHY ---
+  - id: RISK-027
+    title: "Deprecated cryptographic algorithms in use"
+    threat_source: "Technical debt"
+    threat_type: "unintentional"
+    asset: "Encryption infrastructure"
+    likelihood: 3
+    impact: 3
+    risk_level: 9
+    owner: "Security Architect"
+    treatment: "reduce"
+    controls:
+      iso27001: ["A.8.24"]
+      nist_csf: ["PR.DS-02"]
+      nis2_art21: ["21(2)(h)"]
+      dora: ["Art.9"]
+    residual_risk: 3
+
+  - id: RISK-028
+    title: "Improper key management (hardcoded secrets)"
+    threat_source: "Developer error"
+    threat_type: "unintentional"
+    asset: "Application source code"
+    likelihood: 4
+    impact: 4
+    risk_level: 16 # Critical
+    owner: "CTO"
+    treatment: "reduce"
+    controls:
+      iso27001: ["A.8.24", "A.8.28"]
+      nist_csf: ["PR.DS-02", "PR.PS-02"]
+      nis2_art21: ["21(2)(h)"]
+      dora: ["Art.9"]
+    residual_risk: 6
+
+  # --- PHYSICAL & ENVIRONMENTAL ---
+  - id: RISK-029
+    title: "Unsecured network cabling allowing tapping"
+    threat_source: "Malicious insider"
+    threat_type: "intentional"
+    asset: "Office network infrastructure"
+    likelihood: 2
+    impact: 3
+    risk_level: 6
+    owner: "Facilities Manager"
+    treatment: "reduce"
+    controls:
+      iso27001: ["A.7.12", "A.7.13"]
+      nist_csf: ["PR.PS-05"]
+      nis2_art21: ["21(2)(h)"]
+      dora: ["Art.9"]
+    residual_risk: 2
+
+  - id: RISK-030
+    title: "Power outage affecting trading operations"
+    threat_source: "Infrastructure failure"
+    threat_type: "unintentional"
+    asset: "Trading floor / Server room"
+    likelihood: 3
+    impact: 3
+    risk_level: 9
+    owner: "Facilities Manager"
+    treatment: "reduce"
+    controls:
+      iso27001: ["A.7.11"]
+      nist_csf: ["PR.IR-04"]
+      nis2_art21: ["21(2)(c)"]
+      dora: ["Art.11"]
+    residual_risk: 3
