@@ -19,3 +19,4 @@ Cette SoA cartographie les contrôles de l'Annexe A de l'ISO 27001:2022 par rapp
 | A.8.24 Utilisation de la cryptographie | Oui | RGPD Art.32, DORA Art.9 | Implémenté |
 
 *(La SoA complète doit couvrir les 93 contrôles de l'Annexe A avec leur applicabilité et leur statut).*
+

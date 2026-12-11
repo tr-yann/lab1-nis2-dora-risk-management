@@ -2,7 +2,7 @@
 
 # Risk Assessment Methodology
 
-## Framework Choice: EBIOS RM as ISO 27005 Implementation
+## Framework Choice: EBIOS RM as ISO 27005 put in placeation
 
 EBIOS RM (ANSSI) is the French national risk management method. ISO 27005:2022 provides a model for risk management but does not prescribe a specific method. EBIOS RM is a valid instantiation of ISO 27005, widely recognized in France and increasingly in Europe.
 
@@ -53,7 +53,7 @@ EBIOS RM (ANSSI) is the French national risk management method. ISO 27005:2022 p
 
 Every risk mapped to:
 1. **ISO 27001:2022 Annex A** controls (primary)
-2. **ISO 27002:2022** implementation guidance (how to implement)
+2. **ISO 27002:2022** put in placeation guidance (how to put in place)
 3. **NIST CSF 2.0** function/category (Govern/Identify/Protect/Detect/Respond/Recover)
 4. **NIS2 Article 21** requirement (if applicable)
 5. **DORA** requirement (if applicable)

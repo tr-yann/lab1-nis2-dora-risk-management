@@ -1,4 +1,4 @@
-[🇫🇷 Lire en Français](euc-risk-framework_fr.md) | 🇬🇧 English Version
+﻿[🇫🇷 Lire en Français](euc-risk-framework_fr.md) | 🇬🇧 English Version
 
 # End User Computing (EUC) Governance Framework
 

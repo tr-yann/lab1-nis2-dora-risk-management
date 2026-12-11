@@ -13,7 +13,7 @@ A French mid-sized financial entity (investment services firm, ~250 employees) f
 ## Repository Structure
 - `01-context/`: Business problem and scope.
 - `02-architecture/`: Risk methodology and framework mapping.
-- `03-implementation/`: Python script, YAML register, and dummy Terraform state.
+- `03-put in placeation/`: Python script, YAML register, and dummy Terraform state.
 - `04-operations/`: Maintenance runbook.
 - `05-governance/`: Statement of Applicability (SoA).
 - `06-retrospective/`: Lessons learned.
@@ -38,9 +38,10 @@ Une entité financière française de taille moyenne (société de gestion, ~250
 ## Structure du Répertoire
 - `01-context/` : Problème métier et périmètre.
 - `02-architecture/` : Méthodologie des risques et mapping des frameworks.
-- `03-implementation/` : Script Python, registre YAML et fichier Terraform de test.
+- `03-put in placeation/` : Script Python, registre YAML et fichier Terraform de test.
 - `04-operations/` : Runbook de maintenance.
 - `05-governance/` : Déclaration d'Applicabilité (SoA).
 - `06-retrospective/` : Retours d'expérience.
 
 </details>
+

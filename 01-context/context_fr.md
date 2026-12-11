@@ -25,3 +25,4 @@ Une entité financière française de taille moyenne (société de services d'in
 ## Périmètre
 - **Inclus** : Systèmes TIC soutenant les services d'investissement, traitement des données clients, fournisseurs TIC tiers
 - **Exclus** : Sécurité physique (chantier séparé), sécurité RH (politique séparée)
+

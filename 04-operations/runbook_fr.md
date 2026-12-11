@@ -10,7 +10,7 @@ Ce runbook définit la cadence opérationnelle pour maintenir le registre des ri
 - **Mise à jour des Scores :** Ajuster les scores de probabilité/impact en fonction des nouvelles informations sur les menaces (ex: avis de l'ANSSI).
 
 ## Tâches Mensuelles
-- **Scan Automatisé de Conformité :** Exécuter `python 03-implementation/compliance_check.py` sur le dernier fichier d'état Terraform.
+- **Scan Automatisé de Conformité :** Exécuter `python 03-put in placeation/compliance_check.py` sur le dernier fichier d'état Terraform.
 - **Remédiation des Écarts :** Examiner le fichier `gap_report.md` généré et créer des tickets (Jira/GitHub) pour les contrôles en échec.
 - **Mise à jour du SoA :** Mettre à jour la Déclaration d'Applicabilité (SoA) si des contrôles ont été remédiés ou ajoutés.
 
@@ -21,3 +21,4 @@ Ce runbook définit la cadence opérationnelle pour maintenir le registre des ri
 ## Tâches Annuelles
 - **Atelier EBIOS RM Complet :** Réexécuter les 5 ateliers pour réévaluer les scénarios stratégiques et opérationnels.
 - **Audit Interne :** Réviser le registre des risques par rapport à l'ISO 27001 Clause 9 (Évaluation des Performances).
+

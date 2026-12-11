@@ -25,3 +25,4 @@ A French mid-sized financial entity (investment services firm, ~250 employees, ~
 ## Scope
 - In scope: ICT systems supporting investment services, client data processing, third-party ICT providers
 - Out of scope: physical security (separate workstream), HR security (separate policy)
+

@@ -17,4 +17,5 @@
 - NIS2/DORA reporting timelines have not yet been tested via tabletop exercise (will be addressed in Lab 3).
 
 ## Next Steps
-- Proceed to **Lab 2: Multi-Framework Baseline Cloud Landing Zone** to implement the actual technical guardrails (Terraform) that this risk register demands.
+- Proceed to **Lab 2: Multi-Framework Baseline Cloud Landing Zone** to put in place the actual technical guardrails (Terraform) that this risk register demands.
+
