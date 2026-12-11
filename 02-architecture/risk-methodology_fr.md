@@ -57,3 +57,10 @@ Chaque risque est mappé à :
 3. **NIST CSF 2.0** (Gouverner/Identifier/Protéger/Détecter/Répondre/Récupérer)
 4. **NIS2 Article 21** (si applicable)
 5. **DORA** (si applicable)
+
+## 5. Alignement PSSIE (Exigences de l'État Français)
+Pour les organisations travaillant avec le secteur public français (ou les entités critiques), la méthodologie des risques doit également s'aligner sur la **PSSIE** (Politique de Sécurité des Systèmes d'Information de l'État).
+
+Alors que l'ISO 27005 et EBIOS RM se concentrent sur le risque de l'organisation, la PSSIE se concentre sur la protection des informations de l'État et la continuité des services publics.
+- **Mapping :** Chaque risque lié aux services publics (ex: hébergement de données citoyennes) doit être mappé aux zones de sécurité de la PSSIE (ex: "Zone de confiance", "Zone démilitarisée").
+- **Homologation :** Le plan de traitement des risques doit alimenter le processus d'**Homologation de Sécurité (HAS)**, qui est obligatoire pour les systèmes d'information de l'État. Notre registre des risques sert de contribution principale au dossier HAS.

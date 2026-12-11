@@ -57,3 +57,10 @@ Every risk mapped to:
 3. **NIST CSF 2.0** function/category (Govern/Identify/Protect/Detect/Respond/Recover)
 4. **NIS2 Article 21** requirement (if applicable)
 5. **DORA** requirement (if applicable)
+
+## 5. PSSIE Alignment (French State Requirements)
+For organizations working with the French public sector (or critical entities), the risk methodology must also align with the **PSSIE** (Politique de Sécurité des Systèmes d'Information de l'État).
+
+While ISO 27005 and EBIOS RM focus on the organization's risk, the PSSIE focuses on the protection of State information and the continuity of public services.
+- **Mapping:** Every risk related to public services (e.g., hosting citizen data) must be mapped to the PSSIE security zones (e.g., "Zone de confiance", "Zone démilitarisée").
+- **Homologation:** The risk treatment plan must feed into the **Homologation de Sécurité (HAS)** process, which is mandatory for State information systems. Our risk register serves as the core input for the HAS dossier.
