@@ -1,10 +1,10 @@
-[🇫🇷 Lire en Français](retrospective_fr.md) | 🇬🇧 English Version
+﻿[🇫🇷 Lire en Français](retrospective_fr.md) | 🇬🇧 English Version
 
 # Retrospective: Lab 1
 
 ## What Worked Well
 - **EBIOS RM + ISO 27005 Integration:** Using EBIOS RM as the primary method provided a clear workshop structure, while ISO 27005 terminology kept it internationally defensible.
-- **Automated Compliance Check:** Writing the Python script (`compliance_check.py`) made the risk register actionable. It proved that GRC doesn't have to be a static Excel spreadsheet—it can be automated against Infrastructure as Code.
+- **Automated Compliance Check:** Writing the Python script (`compliance_check.py`) made the risk register actionable. It proved that GRC doesn't have to be a static Excel spreadsheet; it can be automated against Infrastructure as Code.
 - **Cross-Framework Mapping:** Mapping risks to ISO 27001, NIST CSF 2.0, NIS2, and DORA simultaneously proved governance fluency and reduced duplication of effort.
 
 ## What I Would Do Differently

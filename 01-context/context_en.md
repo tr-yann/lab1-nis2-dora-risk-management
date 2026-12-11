@@ -1,4 +1,4 @@
-[🇫🇷 Lire en Français](context_fr.md) | 🇬🇧 English Version
+﻿[🇫🇷 Lire en Français](context_fr.md) | 🇬🇧 English Version
 
 # Context: NIS2/DORA-Ready Risk Management for a French Financial Entity
 

@@ -1,4 +1,4 @@
-[🇬🇧 Read in English](risk-methodology_en.md) | 🇫🇷 Version Française
+﻿[🇬🇧 Read in English](risk-methodology_en.md) | 🇫🇷 Version Française
 
 # Méthodologie d'Évaluation des Risques
 

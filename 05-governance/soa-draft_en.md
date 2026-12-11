@@ -1,4 +1,4 @@
-[🇫🇷 Lire en Français](soa-draft_fr.md) | 🇬🇧 English Version
+﻿[🇫🇷 Lire en Français](soa-draft_fr.md) | 🇬🇧 English Version
 
 # Statement of Applicability (SoA) - Draft
 

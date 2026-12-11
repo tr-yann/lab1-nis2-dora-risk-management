@@ -1,4 +1,4 @@
-[🇫🇷 Lire en Français](risk-methodology_fr.md) | 🇬🇧 English Version
+﻿[🇫🇷 Lire en Français](risk-methodology_fr.md) | 🇬🇧 English Version
 
 # Risk Assessment Methodology
 

@@ -1,4 +1,4 @@
-# Lab 1: NIS2/DORA-Ready Risk Management & Cross-Framework Control Mapping
+﻿# Lab 1: NIS2/DORA-Ready Risk Management & Cross-Framework Control Mapping
 
 🇬🇧 English Version (Scroll down for 🇫🇷 French Version)
 

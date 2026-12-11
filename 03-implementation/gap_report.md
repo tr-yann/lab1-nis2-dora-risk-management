@@ -1,4 +1,4 @@
-# Automated Compliance Gap Report
+﻿# Automated Compliance Gap Report
 
 ⚠️ **4 findings detected.**
 
@@ -65,3 +65,4 @@
 - 🔴 RISK-012 (Insider data exfiltration (client financial portfolios))
 
 ---
+
