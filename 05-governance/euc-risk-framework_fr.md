@@ -1,4 +1,4 @@
-﻿[🇬🇧 Read in English](euc-risk-framework_en.md) | 🇫🇷 Version Française
+﻿[Read in English](euc-risk-framework_en.md) | Version Française
 
 # Cadre de Gouvernance des EUC (End User Computing)
 
@@ -34,3 +34,4 @@ Pour les EUC de Niveau 1, les contrôles suivants sont obligatoires :
 ### Étape 4 : Reporting KPI/KRI
 - **KPI :** Pourcentage des EUC de Niveau 1 qui ont été inventoriés.
 - **KRI :** Nombre d'EUC de Niveau 1 sans vérification logique revue par les pairs.
+

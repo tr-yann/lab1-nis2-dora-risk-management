@@ -1,4 +1,4 @@
-﻿[🇬🇧 Read in English](runbook_en.md) | 🇫🇷 Version Française
+﻿[Read in English](runbook_en.md) | Version Française
 
 # Runbook Opérationnel : Maintenance du Registre des Risques et Conformité
 
@@ -21,5 +21,6 @@ Ce runbook définit la cadence opérationnelle pour maintenir le registre des ri
 ## Tâches Annuelles
 - **Atelier EBIOS RM Complet :** Réexécuter les 5 ateliers pour réévaluer les scénarios stratégiques et opérationnels.
 - **Audit Interne :** Réviser le registre des risques par rapport à l'ISO 27001 Clause 9 (Évaluation des Performances).
+
 
 

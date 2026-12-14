@@ -1,4 +1,4 @@
-﻿[🇬🇧 Read in English](retrospective_en.md) | 🇫🇷 Version Française
+﻿[Read in English](retrospective_en.md) | Version Française
 
 # Retour d'Expérience : Lab 1
 
@@ -18,4 +18,5 @@
 
 ## Prochaines Étapes
 - Passer au **Lab 2 : Zone de Transit Cloud (Landing Zone) Multi-Frameworks** pour implémenter les garde-fous techniques réels (Terraform) que ce registre des risques exige.
+
 

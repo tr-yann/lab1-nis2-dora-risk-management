@@ -1,4 +1,4 @@
-﻿[🇬🇧 Read in English](fair-methodology_en.md) | 🇫🇷 Version Française
+﻿[Read in English](fair-methodology_en.md) | Version Française
 
 # Analyse Quantitative des Risques (Méthode FAIR)
 
@@ -19,3 +19,4 @@ Risque = Fréquence des Événements de Perte (LEF) × Magnitude de la Perte (LM
 
 ## Livrable Actionnable
 Cela donne au CISO un chiffre défendable à présenter au Conseil : "Investir 200 000 € dans des contrôles IAM plus forts réduira notre Perte Annuelle Attendue de 1,5 M€."
+

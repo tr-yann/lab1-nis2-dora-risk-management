@@ -1,4 +1,4 @@
-﻿[🇫🇷 Lire en Français](retrospective_fr.md) | 🇬🇧 English Version
+﻿[Lire en Français](retrospective_fr.md) | English Version
 
 # Retrospective: Lab 1
 
@@ -18,4 +18,5 @@
 
 ## Next Steps
 - Proceed to **Lab 2: Multi-Framework Baseline Cloud Landing Zone** to put in place the actual technical guardrails (Terraform) that this risk register demands.
+
 

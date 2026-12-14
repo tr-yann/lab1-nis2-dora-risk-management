@@ -1,4 +1,4 @@
-﻿[🇫🇷 Lire en Français](context_fr.md) | 🇬🇧 English Version
+﻿[Lire en Français](context_fr.md) | English Version
 
 # Context: NIS2/DORA-Ready Risk Management for a French Financial Entity
 
@@ -25,4 +25,5 @@ A French mid-sized financial entity (investment services firm, ~250 employees, ~
 ## Scope
 - In scope: ICT systems supporting investment services, client data processing, third-party ICT providers
 - Out of scope: physical security (separate workstream), HR security (separate policy)
+
 

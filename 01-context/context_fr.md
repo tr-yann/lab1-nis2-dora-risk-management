@@ -1,4 +1,4 @@
-﻿[🇬🇧 Read in English](context_en.md) | 🇫🇷 Version Française
+﻿[Read in English](context_en.md) | Version Française
 
 # Contexte : Gestion des Risques Prête pour NIS2/DORA pour une Entité Financière Française
 
@@ -25,4 +25,5 @@ Une entité financière française de taille moyenne (société de services d'in
 ## Périmètre
 - **Inclus** : Systèmes TIC soutenant les services d'investissement, traitement des données clients, fournisseurs TIC tiers
 - **Exclus** : Sécurité physique (chantier séparé), sécurité RH (politique séparée)
+
 

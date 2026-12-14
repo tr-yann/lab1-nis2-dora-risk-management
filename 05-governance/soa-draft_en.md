@@ -1,4 +1,4 @@
-﻿[🇫🇷 Lire en Français](soa-draft_fr.md) | 🇬🇧 English Version
+﻿[Lire en Français](soa-draft_fr.md) | English Version
 
 # Statement of Applicability (SoA) - Draft
 
@@ -19,5 +19,6 @@ This SoA maps the controls from ISO 27001:2022 Annex A to the business context o
 | A.8.24 Use of cryptography | Yes | GDPR Art.32, DORA Art.9 | put in placeed |
 
 *(Full SoA should cover all 93 Annex A controls with applicability and status).*
+
 
 

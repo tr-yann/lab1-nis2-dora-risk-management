@@ -1,4 +1,4 @@
-﻿[🇫🇷 Lire en Français](fair-methodology_fr.md) | 🇬🇧 English Version
+﻿[Lire en Français](fair-methodology_fr.md) | English Version
 
 # Quantitative Risk Analysis (FAIR Methodology)
 
@@ -19,3 +19,4 @@ Risk = Loss Event Frequency (LEF) × Loss Magnitude (LM).
 
 ## Actionable Output
 This gives the CISO a defensible number to present to the Board: "Investing €200,000 in stronger IAM controls will reduce our Annualized Loss Expectancy by €1.5M."
+

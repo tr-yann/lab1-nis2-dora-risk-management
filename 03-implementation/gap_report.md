@@ -1,6 +1,6 @@
 ﻿# Automated Compliance Gap Report
 
-⚠️ **4 findings detected.**
+ **4 findings detected.**
 
 ## Detailed Findings & Risk Mapping
 
@@ -12,12 +12,12 @@
 - **DORA:** Art.9
 
 **Associated Register Risks:**
-- 🔴 RISK-002 (Privileged access misuse by internal administrator)
-- 🔴 RISK-004 (Cloud misconfiguration exposing public S3 storage)
-- 🔴 RISK-011 (GDPR data breach via unencrypted client data transfer)
-- 🔴 RISK-012 (Insider data exfiltration (client financial portfolios))
-- 🔴 RISK-027 (Deprecated cryptographic algorithms in use)
-- 🔴 RISK-028 (Improper key management (hardcoded secrets))
+-  RISK-002 (Privileged access misuse by internal administrator)
+-  RISK-004 (Cloud misconfiguration exposing public S3 storage)
+-  RISK-011 (GDPR data breach via unencrypted client data transfer)
+-  RISK-012 (Insider data exfiltration (client financial portfolios))
+-  RISK-027 (Deprecated cryptographic algorithms in use)
+-  RISK-028 (Improper key management (hardcoded secrets))
 
 ---
 
@@ -29,10 +29,10 @@
 - **DORA:** Art.9
 
 **Associated Register Risks:**
-- 🔴 RISK-004 (Cloud misconfiguration exposing public S3 storage)
-- 🔴 RISK-011 (GDPR data breach via unencrypted client data transfer)
-- 🔴 RISK-027 (Deprecated cryptographic algorithms in use)
-- 🔴 RISK-028 (Improper key management (hardcoded secrets))
+-  RISK-004 (Cloud misconfiguration exposing public S3 storage)
+-  RISK-011 (GDPR data breach via unencrypted client data transfer)
+-  RISK-027 (Deprecated cryptographic algorithms in use)
+-  RISK-028 (Improper key management (hardcoded secrets))
 
 ---
 
@@ -44,10 +44,10 @@
 - **DORA:** Art.9
 
 **Associated Register Risks:**
-- 🔴 RISK-004 (Cloud misconfiguration exposing public S3 storage)
-- 🔴 RISK-011 (GDPR data breach via unencrypted client data transfer)
-- 🔴 RISK-027 (Deprecated cryptographic algorithms in use)
-- 🔴 RISK-028 (Improper key management (hardcoded secrets))
+-  RISK-004 (Cloud misconfiguration exposing public S3 storage)
+-  RISK-011 (GDPR data breach via unencrypted client data transfer)
+-  RISK-027 (Deprecated cryptographic algorithms in use)
+-  RISK-028 (Improper key management (hardcoded secrets))
 
 ---
 
@@ -59,11 +59,12 @@
 - **DORA:** Art.10
 
 **Associated Register Risks:**
-- 🔴 RISK-001 (Unauthorized access to client investment data)
-- 🔴 RISK-002 (Privileged access misuse by internal administrator)
-- 🔴 RISK-010 (Logging gaps preventing incident detection)
-- 🔴 RISK-012 (Insider data exfiltration (client financial portfolios))
+-  RISK-001 (Unauthorized access to client investment data)
+-  RISK-002 (Privileged access misuse by internal administrator)
+-  RISK-010 (Logging gaps preventing incident detection)
+-  RISK-012 (Insider data exfiltration (client financial portfolios))
 
 ---
+
 
 

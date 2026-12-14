@@ -1,4 +1,4 @@
-﻿[🇫🇷 Lire en Français](euc-risk-framework_fr.md) | 🇬🇧 English Version
+﻿[Lire en Français](euc-risk-framework_fr.md) | English Version
 
 # End User Computing (EUC) Governance Framework
 
@@ -34,3 +34,4 @@ For Tier 1 EUCs, the following controls are mandatory:
 ### Step 4: KPI/KRI Reporting
 - **KPI:** Percentage of Tier 1 EUCs that have been inventoried.
 - **KRI:** Number of Tier 1 EUCs without a peer-reviewed logic check.
+

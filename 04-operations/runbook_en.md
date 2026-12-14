@@ -1,4 +1,4 @@
-﻿[🇫🇷 Lire en Français](runbook_fr.md) | 🇬🇧 English Version
+﻿[Lire en Français](runbook_fr.md) | English Version
 
 # Operational Runbook: Risk Register & Compliance Maintenance
 
@@ -21,5 +21,6 @@ This runbook defines the operational cadence for maintaining the risk register a
 ## Annually
 - **Full EBIOS RM Workshop:** Re-run the 5 workshops to re-evaluate strategic and operational scenarios.
 - **Internal Audit:** Review the risk register against ISO 27001 Clause 9 (Performance Evaluation).
+
 
 
