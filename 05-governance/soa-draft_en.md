@@ -4,7 +4,7 @@
 
 This SoA maps the controls from ISO 27001:2022 Annex A to the business context of our NIS2/DORA financial entity. 
 
-| Control | Applicable | Justification | put in placeation Status |
+| Control | Applicable | Justification | implementation Status |
 |---|---|---|---|
 | A.5.1 Policies for information security | Yes | NIS2 Art.21(2)(a) requires policies | put in placeed |
 | A.5.7 Threat intelligence | Yes | EBIOS RM Workshop 2 requires threat sources | Partial |
@@ -19,4 +19,5 @@ This SoA maps the controls from ISO 27001:2022 Annex A to the business context o
 | A.8.24 Use of cryptography | Yes | GDPR Art.32, DORA Art.9 | put in placeed |
 
 *(Full SoA should cover all 93 Annex A controls with applicability and status).*
+
 
