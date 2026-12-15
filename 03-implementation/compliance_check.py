@@ -32,15 +32,18 @@ CONTROL_MAP = {
 def analyze_terraform_state(filepath: str) -> list:
     """Parses Terraform state and finds non-compliant resources."""
     findings = []
-    try:
-        with open(filepath, 'r') as f:
-            state = json.load(f)
-    except FileNotFoundError:
-        print(f"Error: {filepath} not found.")
-        return findings
+    state_path = Path(filepath)
+    if not state_path.is_file():
+        raise FileNotFoundError(f"Terraform state file not found: {state_path}")
+    with state_path.open(encoding="utf-8") as f:
+        state = json.load(f)
+    if not isinstance(state, dict) or not isinstance(state.get("resources"), list):
+        raise ValueError("Terraform state must be a JSON object with a resources list.")
 
     # Simple parser looking at resources in the state file
     for resource in state.get("resources", []):
+        if not isinstance(resource, dict):
+            raise ValueError("Terraform state contains a malformed resource entry.")
         r_type = resource.get("type")
         
         if r_type == "aws_s3_bucket":
@@ -63,8 +66,15 @@ def analyze_terraform_state(filepath: str) -> list:
                     })
 
     # Check for missing CloudTrail globally
-    has_cloudtrail = any(r.get("type") == "aws_cloudtrail" for r in state.get("resources", []))
-    if not has_cloudtrail:
+    cloudtrail_resources = [
+        r for r in state.get("resources", []) if r.get("type") == "aws_cloudtrail"
+    ]
+    cloudtrail_enabled = any(
+        instance.get("attributes", {}).get("enable_logging") is True
+        for resource in cloudtrail_resources
+        for instance in resource.get("instances", [])
+    )
+    if not cloudtrail_enabled:
         findings.append({
             "resource": "GLOBAL",
             "issue": "missing_cloudtrail",
@@ -75,8 +85,13 @@ def analyze_terraform_state(filepath: str) -> list:
 
 def map_to_risks(findings: list, risk_filepath: str) -> list:
     """Matches technical findings to the GRC risk register."""
-    with open(risk_filepath, 'r') as f:
+    risk_path = Path(risk_filepath)
+    if not risk_path.is_file():
+        raise FileNotFoundError(f"Risk register not found: {risk_path}")
+    with risk_path.open(encoding="utf-8") as f:
         risk_data = yaml.safe_load(f)
+    if not isinstance(risk_data, dict) or not isinstance(risk_data.get("risks"), list):
+        raise ValueError("Risk register must contain a risks list.")
 
     risks = risk_data.get("risks", [])
     mapped_findings = []
@@ -135,9 +150,10 @@ def generate_report(findings: list, output_path: str):
     print(f"Report generated: {output_path}")
 
 if __name__ == "__main__":
-    tf_state_file = "03-implementation/dummy_terraform.tfstate"
-    risk_register_file = "03-implementation/risk_register.yaml"
-    report_file = "03-implementation/gap_report.md"
+    implementation_dir = Path(__file__).resolve().parent
+    tf_state_file = implementation_dir / "dummy_terraform.tfstate"
+    risk_register_file = implementation_dir / "risk_register.yaml"
+    report_file = implementation_dir / "gap_report.md"
 
     print("Starting compliance scan...")
     raw_findings = analyze_terraform_state(tf_state_file)
