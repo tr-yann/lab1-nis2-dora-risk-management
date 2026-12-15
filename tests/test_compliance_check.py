@@ -1,12 +1,11 @@
 import json
+from importlib.util import module_from_spec, spec_from_file_location
 from pathlib import Path
-
-from  importlib.util import spec_from_file_location, module_from_spec
 
 MODULE_PATH = Path(__file__).parents[1] / "03-implementation" / "compliance_check.py"
 SPEC = spec_from_file_location("compliance_check", MODULE_PATH)
-MODULE = module_from_spec(SPEC)
 assert SPEC and SPEC.loader
+MODULE = module_from_spec(SPEC)
 SPEC.loader.exec_module(MODULE)
 
 
@@ -27,9 +26,7 @@ def test_detects_public_bucket_and_missing_cloudtrail(tmp_path):
     findings = MODULE.analyze_terraform_state(str(path))
     issues = {finding["issue"] for finding in findings}
 
-    assert "public_s3_bucket" in issues
-    assert "unencrypted_storage" in issues
-    assert "missing_cloudtrail" in issues
+    assert {"public_s3_bucket", "unencrypted_storage", "missing_cloudtrail"} <= issues
 
 
 def test_reports_no_missing_cloudtrail_when_resource_exists(tmp_path):
