@@ -18,6 +18,11 @@ A French mid-sized financial entity (investment services firm, ~250 employees) f
 - `05-governance/`: Statement of Applicability (SoA).
 - `06-retrospective/`: Lessons learned.
 
+## Additional language resource / Ressource linguistique complémentaire
+
+- [Automated gap report (FR) / Rapport automatisé des écarts (FR)](03-implementation/gap_report_fr.md)
+
+
 ---
 
 <details>
