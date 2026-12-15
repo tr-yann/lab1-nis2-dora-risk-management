@@ -18,6 +18,11 @@ A French mid-sized financial entity (investment services firm, ~250 employees) f
 - `05-governance/`: Statement of Applicability (SoA).
 - `06-retrospective/`: Lessons learned.
 
+## Incident reporting evidence / Preuves de déclaration des incidents
+
+- [Incident reporting evidence (EN)](04-operations/incident-reporting-evidence_en.md)
+- [Preuves de déclaration des incidents (FR)](04-operations/preuves-declaration-incidents_fr.md)
+
 ## Additional language resource / Ressource linguistique complémentaire
 
 - [Automated gap report (EN)](03-implementation/gap_report.md)
