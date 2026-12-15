@@ -20,7 +20,8 @@ A French mid-sized financial entity (investment services firm, ~250 employees) f
 
 ## Additional language resource / Ressource linguistique complémentaire
 
-- [Automated gap report (FR) / Rapport automatisé des écarts (FR)](03-implementation/gap_report_fr.md)
+- [Automated gap report (EN)](03-implementation/gap_report.md)
+- [Rapport automatisé des écarts (FR)](03-implementation/gap_report_fr.md)
 
 
 ---
