@@ -36,3 +36,24 @@ def test_reports_no_missing_cloudtrail_when_resource_exists(tmp_path):
     findings = MODULE.analyze_terraform_state(str(path))
 
     assert all(finding["issue"] != "missing_cloudtrail" for finding in findings)
+
+
+def test_missing_state_file_fails_closed(tmp_path):
+    missing = tmp_path / "missing.tfstate"
+    try:
+        MODULE.analyze_terraform_state(str(missing))
+    except FileNotFoundError:
+        pass
+    else:
+        raise AssertionError("Missing state must not be reported as compliant")
+
+
+def test_malformed_state_fails_closed(tmp_path):
+    path = tmp_path / "invalid.tfstate"
+    path.write_text('{"resources": "not-a-list"}', encoding="utf-8")
+    try:
+        MODULE.analyze_terraform_state(str(path))
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("Malformed state must fail validation")
