@@ -52,7 +52,7 @@ Le script Python évalue un ensemble limité d'indicateurs issus de l'état Terr
 
 
 
-*Note : Inclut une méthodologie de risque quantitatif FAIR dans 02-architecture/.*
+*Note : Inclut une méthodologie de risque quantitatif FAIR dans 02-architecture/
 
 
 
