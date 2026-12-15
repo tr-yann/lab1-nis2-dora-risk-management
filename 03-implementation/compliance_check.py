@@ -41,37 +41,40 @@ def analyze_terraform_state(filepath: str) -> list:
         raise ValueError("Terraform state must be a JSON object with a resources list.")
 
     # Simple parser looking at resources in the state file
-    for resource in state.get("resources", []):
+    for resource in state["resources"]:
         if not isinstance(resource, dict):
             raise ValueError("Terraform state contains a malformed resource entry.")
         r_type = resource.get("type")
-        
-        if r_type == "aws_s3_bucket":
-            # Check for public ACL
-            for inst in resource.get("instances", []):
-                attrs = inst.get("attributes", {})
-                if attrs.get("acl") in ["public-read", "public-read-write"]:
+        instances = resource.get("instances", [])
+        if not isinstance(instances, list):
+            raise ValueError("Terraform resource instances must be a list.")
+
+        for instance in instances:
+            if not isinstance(instance, dict):
+                raise ValueError("Terraform state contains a malformed instance entry.")
+            attrs = instance.get("attributes", {})
+            if not isinstance(attrs, dict):
+                raise ValueError("Terraform instance attributes must be an object.")
+
+            if r_type == "aws_s3_bucket":
+                if attrs.get("acl") in ("public-read", "public-read-write"):
                     findings.append({
-                        "resource": resource.get("name"),
+                        "resource": resource.get("name", "<unnamed>"),
                         "issue": "public_s3_bucket",
                         "detail": f"ACL is set to {attrs.get('acl')}"
                     })
-                
-                # Check for encryption
                 if not attrs.get("server_side_encryption_configuration"):
                     findings.append({
-                        "resource": resource.get("name"),
+                        "resource": resource.get("name", "<unnamed>"),
                         "issue": "unencrypted_storage",
                         "detail": "No encryption configuration block found"
                     })
 
     # Check for missing CloudTrail globally
-    cloudtrail_resources = [
-        r for r in state.get("resources", []) if r.get("type") == "aws_cloudtrail"
-    ]
     cloudtrail_enabled = any(
-        instance.get("attributes", {}).get("enable_logging") is True
-        for resource in cloudtrail_resources
+        instance["attributes"].get("enable_logging") is True
+        for resource in state["resources"]
+        if resource.get("type") == "aws_cloudtrail"
         for instance in resource.get("instances", [])
     )
     if not cloudtrail_enabled:
