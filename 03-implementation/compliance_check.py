@@ -20,6 +20,13 @@ CONTROL_MAP = {
         "dora": ["Art.9"],
         "description": "Storage lacks server-side encryption (Cryptography Risk)"
     },
+    "public_access_not_blocked": {
+        "iso27001": ["A.8.12", "A.8.24"],
+        "nist_csf": ["PR.DS-05"],
+        "nis2_art21": ["21(2)(h)"],
+        "dora": ["Art.9"],
+        "description": "S3 Block Public Access controls are not all enabled"
+    },
     "missing_cloudtrail": {
         "iso27001": ["A.8.15", "A.8.16"],
         "nist_csf": ["DE.CM-01", "DE.AE-02"],
@@ -70,9 +77,24 @@ def analyze_terraform_state(filepath: str) -> list:
                         "detail": "No encryption configuration block found"
                     })
 
+            if r_type == "aws_s3_bucket_public_access_block":
+                required_flags = (
+                    "block_public_acls",
+                    "block_public_policy",
+                    "ignore_public_acls",
+                    "restrict_public_buckets",
+                )
+                missing_flags = [flag for flag in required_flags if attrs.get(flag) is not True]
+                if missing_flags:
+                    findings.append({
+                        "resource": resource.get("name", "<unnamed>"),
+                        "issue": "public_access_not_blocked",
+                        "detail": "Missing or disabled controls: " + ", ".join(missing_flags)
+                    })
+
     # Check for missing CloudTrail globally
     cloudtrail_enabled = any(
-        instance["attributes"].get("enable_logging") is True
+        instance.get("attributes", {}).get("enable_logging") is True
         for resource in state["resources"]
         if resource.get("type") == "aws_cloudtrail"
         for instance in resource.get("instances", [])
@@ -99,16 +121,26 @@ def map_to_risks(findings: list, risk_filepath: str) -> list:
     risks = risk_data.get("risks", [])
     mapped_findings = []
 
+    if not isinstance(findings, list):
+        raise ValueError("findings must be a list.")
     for finding in findings:
-        control_info = CONTROL_MAP.get(finding["issue"], {})
+        if not isinstance(finding, dict) or finding.get("issue") not in CONTROL_MAP:
+            raise ValueError("Each finding must be an object with a supported issue.")
+        control_info = CONTROL_MAP[finding["issue"]]
         
         # Find if this control is referenced in any risk
         related_risks = []
         for risk in risks:
+            if not isinstance(risk, dict) or not risk.get("id") or not risk.get("title"):
+                raise ValueError("Each risk must contain id and title fields.")
             risk_controls = risk.get("controls", {})
-            # Flatten all controls for this risk into one list
+            if not isinstance(risk_controls, dict):
+                raise ValueError("Risk controls must be an object.")
+            # Flatten all framework control lists for this risk.
             all_risk_controls = []
             for framework_list in risk_controls.values():
+                if not isinstance(framework_list, list):
+                    raise ValueError("Each framework control mapping must be a list.")
                 all_risk_controls.extend(framework_list)
             
             # If the ISO 27001 control from our finding is in the risk, link them
@@ -128,7 +160,7 @@ def generate_report(findings: list, output_path: str):
     lines = ["# Automated Compliance Gap Report\n"]
     
     if not findings:
-        lines.append("✅ **No findings.** The infrastructure is compliant with the baseline checks.")
+        lines.append("**No findings against the limited baseline checks.** This is not proof of overall regulatory or security compliance.")
     else:
         lines.append(f"⚠️ **{len(findings)} findings detected.**\n")
         lines.append("## Detailed Findings & Risk Mapping\n")
