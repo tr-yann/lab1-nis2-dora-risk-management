@@ -1,6 +1,5 @@
 # Rapport automatisé des écarts de conformité
 
-<badge>Document de démonstration</badge>
 
 **4 constats détectés dans le jeu de données de démonstration.**
 
