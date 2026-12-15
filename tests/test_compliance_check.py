@@ -72,3 +72,53 @@ def test_malformed_state_fails_closed(tmp_path):
         pass
     else:
         raise AssertionError("Malformed state must fail validation")
+
+
+def test_detects_s3_public_access_block_with_disabled_controls(tmp_path):
+    state = {"resources": [{
+        "type": "aws_s3_bucket_public_access_block",
+        "name": "archive",
+        "instances": [{"attributes": {
+            "block_public_acls": True,
+            "block_public_policy": False,
+            "ignore_public_acls": True,
+            "restrict_public_buckets": True,
+        }}],
+    }]}
+    path = tmp_path / "terraform.tfstate"
+    path.write_text(json.dumps(state), encoding="utf-8")
+
+    findings = MODULE.analyze_terraform_state(str(path))
+
+    assert any(
+        item["issue"] == "public_access_not_blocked"
+        and "block_public_policy" in item["detail"]
+        for item in findings
+    )
+
+
+def test_cloudtrail_resource_without_attributes_fails_closed_without_crashing(tmp_path):
+    path = tmp_path / "terraform.tfstate"
+    path.write_text(json.dumps({"resources": [{
+        "type": "aws_cloudtrail",
+        "instances": [{}],
+    }]}), encoding="utf-8")
+
+    findings = MODULE.analyze_terraform_state(str(path))
+
+    assert any(item["issue"] == "missing_cloudtrail" for item in findings)
+
+
+def test_risk_register_malformed_control_mapping_fails_closed(tmp_path):
+    risk_path = tmp_path / "risks.yaml"
+    risk_path.write_text(
+        "risks:\n  - id: R-1\n    title: Example\n    controls:\n      iso27001: A.8.12\n",
+        encoding="utf-8",
+    )
+    finding = {"resource": "bucket", "issue": "public_s3_bucket", "detail": "public"}
+    try:
+        MODULE.map_to_risks([finding], str(risk_path))
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("Malformed framework control mapping must fail validation")
