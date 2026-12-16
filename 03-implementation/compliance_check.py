@@ -20,6 +20,13 @@ CONTROL_MAP = {
         "dora": ["Art.9"],
         "description": "Storage lacks server-side encryption (Cryptography Risk)"
     },
+    "public_access_not_blocked": {
+        "iso27001": ["A.8.12", "A.8.24"],
+        "nist_csf": ["PR.DS-05"],
+        "nis2_art21": ["21(2)(h)"],
+        "dora": ["Art.9"],
+        "description": "S3 Block Public Access controls are not all enabled"
+    },
     "missing_cloudtrail": {
         "iso27001": ["A.8.15", "A.8.16"],
         "nist_csf": ["DE.CM-01", "DE.AE-02"],
@@ -32,39 +39,67 @@ CONTROL_MAP = {
 def analyze_terraform_state(filepath: str) -> list:
     """Parses Terraform state and finds non-compliant resources."""
     findings = []
-    try:
-        with open(filepath, 'r') as f:
-            state = json.load(f)
-    except FileNotFoundError:
-        print(f"Error: {filepath} not found.")
-        return findings
+    state_path = Path(filepath)
+    if not state_path.is_file():
+        raise FileNotFoundError(f"Terraform state file not found: {state_path}")
+    with state_path.open(encoding="utf-8") as f:
+        state = json.load(f)
+    if not isinstance(state, dict) or not isinstance(state.get("resources"), list):
+        raise ValueError("Terraform state must be a JSON object with a resources list.")
 
     # Simple parser looking at resources in the state file
-    for resource in state.get("resources", []):
+    for resource in state["resources"]:
+        if not isinstance(resource, dict):
+            raise ValueError("Terraform state contains a malformed resource entry.")
         r_type = resource.get("type")
-        
-        if r_type == "aws_s3_bucket":
-            # Check for public ACL
-            for inst in resource.get("instances", []):
-                attrs = inst.get("attributes", {})
-                if attrs.get("acl") in ["public-read", "public-read-write"]:
+        instances = resource.get("instances", [])
+        if not isinstance(instances, list):
+            raise ValueError("Terraform resource instances must be a list.")
+
+        for instance in instances:
+            if not isinstance(instance, dict):
+                raise ValueError("Terraform state contains a malformed instance entry.")
+            attrs = instance.get("attributes", {})
+            if not isinstance(attrs, dict):
+                raise ValueError("Terraform instance attributes must be an object.")
+
+            if r_type == "aws_s3_bucket":
+                if attrs.get("acl") in ("public-read", "public-read-write"):
                     findings.append({
-                        "resource": resource.get("name"),
+                        "resource": resource.get("name", "<unnamed>"),
                         "issue": "public_s3_bucket",
                         "detail": f"ACL is set to {attrs.get('acl')}"
                     })
-                
-                # Check for encryption
                 if not attrs.get("server_side_encryption_configuration"):
                     findings.append({
-                        "resource": resource.get("name"),
+                        "resource": resource.get("name", "<unnamed>"),
                         "issue": "unencrypted_storage",
                         "detail": "No encryption configuration block found"
                     })
 
+            if r_type == "aws_s3_bucket_public_access_block":
+                required_flags = (
+                    "block_public_acls",
+                    "block_public_policy",
+                    "ignore_public_acls",
+                    "restrict_public_buckets",
+                )
+                missing_flags = [flag for flag in required_flags if attrs.get(flag) is not True]
+                if missing_flags:
+                    findings.append({
+                        "resource": resource.get("name", "<unnamed>"),
+                        "issue": "public_access_not_blocked",
+                        "detail": "Missing or disabled controls: " + ", ".join(missing_flags)
+                    })
+
     # Check for missing CloudTrail globally
-    has_cloudtrail = any(r.get("type") == "aws_cloudtrail" for r in state.get("resources", []))
-    if not has_cloudtrail:
+    cloudtrail_enabled = any(
+        instance.get("attributes", {}).get("enable_logging") is True
+        for resource in state["resources"]
+        if resource.get("type") == "aws_cloudtrail"
+        for instance in resource.get("instances", [])
+    )
+    if not cloudtrail_enabled:
         findings.append({
             "resource": "GLOBAL",
             "issue": "missing_cloudtrail",
@@ -75,22 +110,37 @@ def analyze_terraform_state(filepath: str) -> list:
 
 def map_to_risks(findings: list, risk_filepath: str) -> list:
     """Matches technical findings to the GRC risk register."""
-    with open(risk_filepath, 'r') as f:
+    risk_path = Path(risk_filepath)
+    if not risk_path.is_file():
+        raise FileNotFoundError(f"Risk register not found: {risk_path}")
+    with risk_path.open(encoding="utf-8") as f:
         risk_data = yaml.safe_load(f)
+    if not isinstance(risk_data, dict) or not isinstance(risk_data.get("risks"), list):
+        raise ValueError("Risk register must contain a risks list.")
 
     risks = risk_data.get("risks", [])
     mapped_findings = []
 
+    if not isinstance(findings, list):
+        raise ValueError("findings must be a list.")
     for finding in findings:
-        control_info = CONTROL_MAP.get(finding["issue"], {})
+        if not isinstance(finding, dict) or finding.get("issue") not in CONTROL_MAP:
+            raise ValueError("Each finding must be an object with a supported issue.")
+        control_info = CONTROL_MAP[finding["issue"]]
         
         # Find if this control is referenced in any risk
         related_risks = []
         for risk in risks:
+            if not isinstance(risk, dict) or not risk.get("id") or not risk.get("title"):
+                raise ValueError("Each risk must contain id and title fields.")
             risk_controls = risk.get("controls", {})
-            # Flatten all controls for this risk into one list
+            if not isinstance(risk_controls, dict):
+                raise ValueError("Risk controls must be an object.")
+            # Flatten all framework control lists for this risk.
             all_risk_controls = []
             for framework_list in risk_controls.values():
+                if not isinstance(framework_list, list):
+                    raise ValueError("Each framework control mapping must be a list.")
                 all_risk_controls.extend(framework_list)
             
             # If the ISO 27001 control from our finding is in the risk, link them
@@ -110,7 +160,7 @@ def generate_report(findings: list, output_path: str):
     lines = ["# Automated Compliance Gap Report\n"]
     
     if not findings:
-        lines.append("✅ **No findings.** The infrastructure is compliant with the baseline checks.")
+        lines.append("**No findings against the limited baseline checks.** This is not proof of overall regulatory or security compliance.")
     else:
         lines.append(f"⚠️ **{len(findings)} findings detected.**\n")
         lines.append("## Detailed Findings & Risk Mapping\n")
@@ -135,9 +185,10 @@ def generate_report(findings: list, output_path: str):
     print(f"Report generated: {output_path}")
 
 if __name__ == "__main__":
-    tf_state_file = "03-implementation/dummy_terraform.tfstate"
-    risk_register_file = "03-implementation/risk_register.yaml"
-    report_file = "03-implementation/gap_report.md"
+    implementation_dir = Path(__file__).resolve().parent
+    tf_state_file = implementation_dir / "dummy_terraform.tfstate"
+    risk_register_file = implementation_dir / "risk_register.yaml"
+    report_file = implementation_dir / "gap_report.md"
 
     print("Starting compliance scan...")
     raw_findings = analyze_terraform_state(tf_state_file)
