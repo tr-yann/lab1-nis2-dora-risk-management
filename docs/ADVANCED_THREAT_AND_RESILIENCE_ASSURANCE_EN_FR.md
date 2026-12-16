@@ -16,7 +16,7 @@ For each scenario record: business service and assets; threat event and plausibl
 Maintain obligation-to-control-to-evidence traceability for applicable NIS2, DORA and GDPR duties. Record applicability decisions and distinguish legal deadlines from internal service targets. Use FAIR-style frequency and loss-magnitude estimates only with explicit assumptions, ranges and uncertainty; do not present illustrative figures as measured loss data.
 
 ## Français
-Objet : intégrer au modèle de gestion des risques les reconnaissances automatisées, l'ingénierie sociale assistée par IA, la compromission des identités, l'exposition des données et l'interruption des services. Le nom d'un outil indique une capacité possible, pas la preuve d'un incident.
+Objet : intégrer au modèle de gestion des risques les reconnaissances automatisées, l'ingénierie sociale ciblée, la compromission des identités, l'exposition des données et l'interruption des services. Le nom d'un outil indique une capacité possible, pas la preuve d'un incident.
 
 Pour chaque scénario, documenter le service et les actifs métier, l'événement redouté, le chemin d'attaque plausible, les vulnérabilités, les mesures existantes, les risques inhérent et résiduel, les hypothèses de vraisemblance et d'impact, les hypothèses financières, le propriétaire du risque, le traitement, l'échéance, les preuves et l'autorité d'acceptation.
 
