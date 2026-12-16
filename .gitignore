@@ -221,3 +221,9 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Terraform state and plan files may contain sensitive infrastructure data.
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
