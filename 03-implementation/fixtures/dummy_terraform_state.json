@@ -1,0 +1,39 @@
+{
+  "fixture_metadata": {
+    "classification": "synthetic-training-fixture",
+    "not_real_terraform_state": true,
+    "purpose": "Demonstrate limited NIS2/DORA control mapping without storing a live Terraform state file."
+  },
+  "version": 4,
+  "terraform_version": "1.5.0",
+  "resources": [
+    {
+      "mode": "managed",
+      "type": "aws_s3_bucket",
+      "name": "client_data_bucket",
+      "instances": [
+        {
+          "attributes": {
+            "acl": "public-read",
+            "bucket": "financial-client-data",
+            "id": "financial-client-data"
+          }
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_s3_bucket",
+      "name": "backup_bucket",
+      "instances": [
+        {
+          "attributes": {
+            "acl": "private",
+            "bucket": "financial-backups",
+            "id": "financial-backups"
+          }
+        }
+      ]
+    }
+  ]
+}
