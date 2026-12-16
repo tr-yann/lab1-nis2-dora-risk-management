@@ -73,3 +73,7 @@ Le script Python évalue un ensemble limité d'indicateurs issus de l'état Terr
 ## Scope and assurance limitations
 
 The Python checker evaluates a limited set of Terraform-state signals: public S3 ACLs, S3 server-side-encryption configuration, S3 Block Public Access flags and CloudTrail logging enablement. It does not evaluate every S3 bucket policy, KMS key policy, organisation-wide CloudTrail setting, identity control or the full requirements of NIS2/DORA/ISO 27001. A clean result means only that these specific checks found no issue in the supplied state file; it is not a compliance opinion or certification. Validate the state provenance, account scope and control evidence before using results in a risk decision.
+
+## AI-enabled threat and resilience assurance / Assurance des menaces et de la résilience
+
+- [AI-enabled threat and resilience assurance (EN/FR)](docs/AI_ENABLED_THREAT_RESILIENCE_EN_FR.md)
