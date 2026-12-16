@@ -7,7 +7,7 @@ Purpose: extend the lab's risk-management model to automated reconnaissance, aut
 For each scenario record: business service and assets; threat event and plausible attack path; vulnerabilities and exposure; existing controls; inherent and residual risk; likelihood and impact rationale; financial-loss assumptions; accountable owner; treatment decision; due date; evidence; and acceptance authority.
 
 ### Scenarios to assess
-- automated systems-personalised phishing or executive impersonation leading to credential theft or fraudulent payment.
+- highly personalised phishing or executive impersonation leading to credential theft or fraudulent payment.
 - Automated discovery of an exposed application or cloud misconfiguration.
 - OSINT correlation exposing staff, sites or sensitive operating patterns.
 - Compromise of a critical supplier or privileged identity disrupting a regulated service.
