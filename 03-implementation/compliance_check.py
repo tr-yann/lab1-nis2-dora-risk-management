@@ -186,7 +186,7 @@ def generate_report(findings: list, output_path: str):
 
 if __name__ == "__main__":
     implementation_dir = Path(__file__).resolve().parent
-    tf_state_file = implementation_dir / "dummy_terraform.tfstate"
+    tf_state_file = implementation_dir / "fixtures" / "dummy_terraform_state.json"
     risk_register_file = implementation_dir / "risk_register.yaml"
     report_file = implementation_dir / "gap_report.md"
 
