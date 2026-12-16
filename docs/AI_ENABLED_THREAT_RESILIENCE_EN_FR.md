@@ -23,3 +23,11 @@ Pour chaque scénario, documenter le service et les actifs métier, l'événemen
 Évaluer notamment l'hameçonnage personnalisé, l'usurpation d'un dirigeant, la découverte automatisée d'applications exposées, la corrélation OSINT, ainsi que la compromission d'un fournisseur ou d'un compte privilégié.
 
 Assurer la traçabilité obligation-mesure-preuve pour les obligations NIS2, DORA et RGPD effectivement applicables. Distinguer les délais réglementaires des objectifs internes. Toute estimation de type FAIR doit expliciter ses hypothèses, ses fourchettes et son incertitude.
+
+## Risk acceptance evidence | EN / FR
+
+### English
+For each material scenario, retain the scenario owner, risk methodology, assumptions, inherent/residual rating, treatment choice, approval authority, review date and links to control tests. For FAIR-style estimates, record frequency and loss-magnitude ranges, source quality and sensitivity; label illustrative estimates clearly. Map each applicable obligation to a control owner, evidence item and review cadence.
+
+### Français
+Pour chaque scénario significatif, conserver le propriétaire, la méthode, les hypothèses, les niveaux de risque inhérent et résiduel, le traitement, l'autorité d'approbation, la date de revue et les preuves de test. Pour les estimations de type FAIR, documenter les fourchettes de fréquence et de pertes, la qualité des sources et la sensibilité ; identifier clairement les estimations illustratives. Relier chaque obligation applicable à un responsable, une preuve et une périodicité de revue.
