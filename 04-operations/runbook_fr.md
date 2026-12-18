@@ -22,5 +22,6 @@ Ce runbook définit la cadence opérationnelle pour maintenir le registre des ri
 - **Atelier EBIOS RM Complet :** Réexécuter les 5 ateliers pour réévaluer les scénarios stratégiques et opérationnels.
 - **Audit Interne :** Réviser le registre des risques par rapport à l'ISO 27001 Clause 9 (Évaluation des Performances).
 
+## Applicabilité et limites des preuves
 
-
+La périodicité ci-dessus constitue une suggestion opérationnelle interne, et non une fréquence réglementaire. Exécuter le script de conformité uniquement sur un fichier d'état documenté, actuel et autorisé ; confirmer sa source, son horodatage, le compte et l'environnement concernés. Un rapport d'écarts généré constitue un résultat technique à un instant donné, et non un avis de conformité. Ne créer des tickets de remédiation ni modifier la Déclaration d'applicabilité qu'après validation du constat et de son applicabilité par un responsable habilité.
