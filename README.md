@@ -1,4 +1,4 @@
-﻿# Lab 1: NIS2 DORA Ready Risk Management & Cross Framework Control Mapping
+﻿# Lab 1: DORA and NIS2 Risk Management & Cross-Framework Control Mapping
 
 [English](#english-version) | [Français](#french-version)
 
@@ -7,7 +7,7 @@
 English Version (Scroll down for French Version)
 
 ## Business Problem
-A French mid-sized financial entity (investment services firm, ~250 employees) falls under both NIS2 and DORA. The firm has no formal risk management framework. The board requires a defensible risk register and control mapping before the next supervisory review.
+This fictional case study assumes a French mid-sized financial entity (investment services firm, approximately 250 employees) whose activities fall within DORA. Any residual NIS2 applicability must be assessed separately against the entity's classification and French transposition; the two regimes must not be assumed to apply cumulatively to the same ICT risk-management requirements. The scenario begins with an incomplete risk-management framework and a board request for a risk register and control mapping.
 
 ## Key Features
 - **30-Risk Register:** Aligned with EBIOS RM and ISO 27005, mapped to ISO 27001 and NIST CSF 2.0.
@@ -41,10 +41,10 @@ A French mid-sized financial entity (investment services firm, ~250 employees) f
 <br>
 
 <a id="french-version"></a>
-# Lab 1 : Gestion des Risques et Cartographie des Contrôles (Prêt pour NIS2 DORA)
+# Lab 1 : Gestion des risques DORA/NIS2 et cartographie inter-référentiels
 
 ## Le Problème Métier
-Une entité financière française de taille moyenne (société de gestion, ~250 employés) est soumise à la fois à NIS2 et à DORA. L'entreprise ne dispose d'aucun cadre formel de gestion des risques. Le conseil d'administration exige un registre des risques défendable avant la prochaine revue de supervision (ACPR/AMF).
+Ce cas d'étude fictif suppose une entité financière française de taille moyenne (société de services d'investissement, environ 250 salariés) dont les activités relèvent de DORA. Toute applicabilité résiduelle de NIS2 doit être évaluée séparément au regard de la classification de l'entité et de la transposition française ; il ne faut pas présumer que les deux régimes s'appliquent cumulativement aux mêmes exigences de gestion des risques TIC. Le scénario part d'un cadre de gestion des risques incomplet et d'une demande du conseil visant un registre des risques et une cartographie des contrôles.
 
 ## Fonctionnalités Clés
 - **Registre des 30 Risques :** Aligné sur EBIOS RM et ISO 27005, mappé à l'ISO 27001 et au NIST CSF 2.0.
