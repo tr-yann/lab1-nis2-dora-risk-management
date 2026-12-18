@@ -65,3 +65,6 @@ Alors que l'ISO 27005 et EBIOS RM se concentrent sur le risque de l'organisation
 - **Mapping :** Chaque risque lié aux services publics (ex: hébergement de données citoyennes) doit être mappé aux zones de sécurité de la PSSIE (ex: "Zone de confiance", "Zone démilitarisée").
 - **Homologation :** Le plan de traitement des risques doit alimenter le processus d'**Homologation de Sécurité (HAS)**, qui est obligatoire pour les systèmes d'information de l'État. Notre registre des risques sert de contribution principale au dossier HAS.
 
+## Note sur l'applicabilité et l'interprétation
+
+EBIOS RM est une méthode structurée d'évaluation des risques qui peut être utilisée en cohérence avec les principes de l'ISO 27005 ; son utilisation ne signifie pas automatiquement que toutes les attentes des autorités de supervision sont satisfaites. Les niveaux de cotation de ce document constituent un modèle interne illustratif, et non une échelle définie par l'ISO, NIS2 ou DORA. La PSSIE concerne les systèmes d'information de l'État français et les dispositifs relevant de son champ ; elle n'est pas automatiquement obligatoire pour toute organisation privée ou toute entité critique. Confirmer son applicabilité et toute exigence d'homologation auprès de l'autorité compétente et dans le cadre contractuel applicable.
