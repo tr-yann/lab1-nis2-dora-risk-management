@@ -1,22 +1,26 @@
-﻿[Lire en Français](fair-methodology_fr.md) | English Version
+[Lire en Français](fair-methodology_fr.md) | English Version
 
 # Quantitative Risk Analysis (FAIR Methodology)
 
-## Why Qualitative Risk is Not Enough
-The register in this lab uses qualitative scoring (e.g., Likelihood 3 x Impact 4 = 12). However, Board members and CFOs need to know the financial impact. We use the **FAIR (Factor Analysis of Information Risk)** model to translate technical risks into financial loss.
+## Purpose and limitations
+FAIR (Factor Analysis of Information Risk) provides a structured way to estimate information-risk loss exposure in financial terms. The model requires documented assumptions, calibrated ranges and evidence. It does not turn unsupported point estimates into defensible facts.
 
-## The FAIR Model
-Risk = Loss Event Frequency (LEF) × Loss Magnitude (LM).
+## FAIR model
+At a high level, annualised loss exposure is estimated from Loss Event Frequency (LEF) and Loss Magnitude (LM). LEF is informed by Threat Event Frequency (TEF) and Vulnerability (the probability that a threat event results in a loss event), while loss magnitude considers primary and secondary loss. Use ranges or distributions where the data is uncertain; avoid false precision.
 
-### Example: RISK-001 (Unauthorized Access to Client Data)
-- **Threat Event Frequency (TEF):** 2 times per year (based on external threat intel).
-- **Vulnerability (Vuln):** 0.5 (50% chance of success due to existing controls).
-- **Loss Event Frequency (LEF):** TEF × Vuln = 1 event per year.
-- **Primary Loss (Response & Recovery):** €500,000 (forensics, legal, PR).
-- **Secondary Loss (Fines & Reputation):** €1,500,000 (GDPR fine + customer churn).
-- **Total Loss Magnitude (LM):** €2,000,000.
-- **Annualized Loss Expectancy (ALE):** LEF × LM = €2,000,000 per year.
+## Illustrative example: RISK-001
+The following figures are placeholders for demonstrating the calculation only. They are not derived from external threat intelligence, incident history, actuarial data or a completed FAIR analysis:
+- Illustrative TEF: 2 threat events per year.
+- Illustrative vulnerability: 0.5.
+- Illustrative LEF: 1 loss event per year.
+- Illustrative primary loss: €500,000.
+- Illustrative secondary loss: €1,500,000.
+- Illustrative total loss magnitude: €2,000,000.
+- Illustrative annualised loss exposure: €2,000,000.
 
-## Actionable Output
-This gives the CISO a defensible number to present to the Board: "Investing €200,000 in stronger IAM controls will reduce our Annualized Loss Expectancy by €1.5M."
+The €1.5 million secondary-loss estimate is not a forecast of a GDPR fine or customer churn. Regulatory penalties depend on the facts, applicable law, supervisory assessment and statutory criteria; reputational and customer losses require their own evidence and assumptions.
 
+## Investment decision
+Do not claim that a €200,000 IAM investment will reduce annualised loss exposure by €1.5 million unless a documented before/after model supports that estimate. Compare the same risk scenarios and time horizon, disclose uncertainty and sensitivity, include implementation and operating costs, and distinguish modelled risk reduction from realised cash savings.
+
+A defensible Board paper should retain the input sources, assumptions, ranges, control-effectiveness rationale, model version, analyst and review date.
