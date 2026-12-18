@@ -22,5 +22,6 @@ This runbook defines the operational cadence for maintaining the risk register a
 - **Full EBIOS RM Workshop:** Re-run the 5 workshops to re-evaluate strategic and operational scenarios.
 - **Internal Audit:** Review the risk register against ISO 27001 Clause 9 (Performance Evaluation).
 
+## Applicability and evidence boundary
 
-
+The cadence above is an internal operating suggestion, not a regulatory frequency. Run the compliance script only against a documented, current and authorised state file; confirm its source, timestamp, account and environment. A generated gap report is a point-in-time technical result, not a compliance opinion. Do not create remediation tickets or change a Statement of Applicability until an accountable owner has validated the finding and its applicability.
