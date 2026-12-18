@@ -1,5 +1,9 @@
 ﻿# Lab 1: NIS2 DORA Ready Risk Management & Cross Framework Control Mapping
 
+[English](#english-version) | [Français](#french-version)
+
+<a id="english-version"></a>
+
 English Version (Scroll down for French Version)
 
 ## Business Problem
@@ -36,6 +40,7 @@ A French mid-sized financial entity (investment services firm, ~250 employees) f
 
 <br>
 
+<a id="french-version"></a>
 # Lab 1 : Gestion des Risques et Cartographie des Contrôles (Prêt pour NIS2 DORA)
 
 ## Le Problème Métier
