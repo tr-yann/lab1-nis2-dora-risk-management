@@ -4,8 +4,8 @@
 
 ## What Worked Well
 - **EBIOS RM + ISO 27005 Integration:** Using EBIOS RM as the primary method provided a clear workshop structure, while ISO 27005 terminology kept it internationally defensible.
-- **Automated Compliance Check:** Writing the Python script (`compliance_check.py`) made the risk register actionable. It proved that GRC doesn't have to be a static Excel spreadsheet; it can be automated against Infrastructure as Code.
-- **Cross-Framework Mapping:** Mapping risks to ISO 27001, NIST CSF 2.0, NIS2, and DORA simultaneously proved governance fluency and reduced duplication of effort.
+- **Automated control example:** The Python script illustrates how selected risk-register fields can be checked against structured Infrastructure as Code data. It is a limited validation aid, not an automated GRC system or proof of regulatory compliance.
+- **Cross-framework mapping:** Mapping selected risks to ISO 27001, NIST CSF 2.0, NIS2 and DORA illustrates how overlapping control themes can be analysed. Applicability and duplication must be assessed against the entity's actual regulatory scope.
 
 ## What I Would Do Differently
 - **Asset Inventory First:** EBIOS RM assumes you already have an asset inventory. I should have built the asset inventory before drafting the risk scenarios.

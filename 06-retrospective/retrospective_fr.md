@@ -4,8 +4,8 @@
 
 ## Ce qui a bien fonctionné
 - **Intégration EBIOS RM + ISO 27005 :** L'utilisation d'EBIOS RM comme méthode principale a fourni une structure d'atelier claire, tandis que la terminologie ISO 27005 l'a rendue défendable à l'international.
-- **Vérification Automatisée de la Conformité :** La rédaction du script Python (`compliance_check.py`) a rendu le registre des risques exploitable. Cela a prouvé que la GRC ne se limite pas à un tableur Excel statique ; elle peut être automatisée sur l'Infrastructure as Code.
-- **Cartographie Multi-Frameworks :** Le mapping simultané vers ISO 27001, NIST CSF 2.0, NIS2 et DORA a prouvé la fluidité de la gouvernance et réduit la duplication des efforts.
+- **Exemple de contrôle automatisé :** Le script Python illustre comment certains champs du registre des risques peuvent être vérifiés à partir de données structurées d'Infrastructure as Code. Il s'agit d'un outil de validation limité, et non d'un système GRC automatisé ni d'une preuve de conformité réglementaire.
+- **Cartographie multi-référentiels :** La mise en correspondance de certains risques avec ISO 27001, NIST CSF 2.0, NIS2 et DORA illustre l'analyse de thèmes de contrôle communs. L'applicabilité et les doublons doivent être évalués au regard du périmètre réglementaire réel de l'entité.
 
 ## Ce que je ferais différemment
 - **Inventaire des Actifs d'Abord :** EBIOS RM suppose que vous disposez déjà d'un inventaire des actifs. J'aurais dû construire l'inventaire avant de rédiger les scénarios de risque.
