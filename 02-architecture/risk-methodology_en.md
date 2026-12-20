@@ -6,7 +6,7 @@
 
 EBIOS RM (ANSSI) is the French national risk management method. ISO 27005:2022 provides a model for risk management but does not prescribe a specific method. EBIOS RM is a valid instantiation of ISO 27005, widely recognized in France and increasingly in Europe.
 
-**Decision:** Use EBIOS RM as primary method (French regulatory context, ANSSI recognition), with ISO 27005 as the conceptual framework for terminology and risk model. This satisfies both French supervisory expectations and international standards.
+**Decision:** Use EBIOS RM as primary method (French regulatory context, ANSSI recognition), with ISO 27005 as the conceptual framework for terminology and risk model. This provides a structured method for the French context and a traceable relationship to ISO 27005. Applicability, supervisory expectations and the current source requirements must still be validated for the entity and its activities.
 
 **Alternatives rejected:**
 - Pure ISO 27005: too abstract, no concrete workshop structure
