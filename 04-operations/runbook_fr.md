@@ -11,7 +11,7 @@ Ce runbook définit la cadence opérationnelle pour maintenir le registre des ri
 
 ## Tâches Mensuelles
 - **Scan Automatisé de Conformité :** Exécuter `python 03-implementation/compliance_check.py` sur le dernier fichier d'état Terraform.
-- **Remédiation des Écarts :** Examiner le fichier `gap_report.md` généré et créer des tickets (Jira/GitHub) pour les contrôles en échec.
+- **Remédiation des Écarts :** Examiner le fichier `gap_report.md` généré, faire valider chaque constat et son applicabilité par un responsable habilité, puis créer les tickets de remédiation appropriés.
 - **Mise à jour du SoA :** Mettre à jour la Déclaration d'Applicabilité (SoA) si des contrôles ont été remédiés ou ajoutés.
 
 ## Tâches Trimestrielles
