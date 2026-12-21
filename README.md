@@ -48,7 +48,7 @@ Ce cas d'étude fictif suppose une entité financière française de taille moye
 
 ## Fonctionnalités Clés
 - **Registre des 30 Risques :** Aligné sur EBIOS RM et ISO 27005, mappé à l'ISO 27001 et au NIST CSF 2.0.
-- **Vérification Automatisée :** Un script Python qui scanne les fichiers Terraform et relie les erreurs de configuration aux risques et aux articles DORA/NIS2.
+- **Vérification Automatisée :** Un script Python qui examine certains indicateurs extraits d'un fichier d'état Terraform et les relie aux risques et aux références DORA/NIS2 correspondantes.
 - **Documentation Bilingue :** Runbooks, brouillons de SoA et méthodologies en anglais et en français.
 
 ## Structure du Répertoire
@@ -68,7 +68,7 @@ Le script Python évalue un ensemble limité d'indicateurs issus de l'état Terr
 
 
 
-*Note : Inclut une méthodologie de risque quantitatif FAIR dans 02-architecture/
+
 
 
 
