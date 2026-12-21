@@ -35,7 +35,7 @@
 **Issue:** CloudTrail logging is disabled (no `aws_cloudtrail` resource exists in the environment).
 - **ISO 27001:** A.8.15, A.8.16
 - **NIST CSF 2.0:** DE.CM-01, DE.AE-02
-- **DORA:** Articles 9–10 (protection, prevention and detection)
+- **DORA:** Articles 9-10 (protection, prevention and detection)
 - **NIS2:** Article 21(2)(b) concerns incident handling, not logging. Do not use it as a direct logging-control citation; assess residual NIS2 obligations separately.
 
 **Associated Register Risks:** RISK-001, RISK-002, RISK-010, RISK-012.
