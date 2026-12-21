@@ -11,7 +11,7 @@ This fictional case study assumes a French mid-sized financial entity (investmen
 
 ## Key Features
 - **30-Risk Register:** Aligned with EBIOS RM and ISO 27005, mapped to ISO 27001 and NIST CSF 2.0.
-- **Automated Compliance Check:** A Python script that scans Terraform state files and maps misconfigurations directly to risks and DORA/NIS2 articles.
+- **Selected baseline control check:** A Python script that evaluates a limited set of Terraform-state signals and maps findings to risk-register references and selected framework controls. It is not a compliance assessment.
 - **Bilingual Documentation:** Full operational runbooks, SoA drafts, and methodology in English and French.
 
 ## Repository Structure
@@ -48,7 +48,7 @@ Ce cas d'étude fictif suppose une entité financière française de taille moye
 
 ## Fonctionnalités Clés
 - **Registre des 30 Risques :** Aligné sur EBIOS RM et ISO 27005, mappé à l'ISO 27001 et au NIST CSF 2.0.
-- **Vérification Automatisée :** Un script Python qui examine certains indicateurs extraits d'un fichier d'état Terraform et les relie aux risques et aux références DORA/NIS2 correspondantes.
+- **Vérification de contrôles ciblés :** Un script Python qui évalue un ensemble limité d’indicateurs issus d’un fichier d’état Terraform et met les constats en correspondance avec le registre des risques et certains contrôles de référentiels. Il ne s’agit pas d’une évaluation de conformité.
 - **Documentation Bilingue :** Runbooks, brouillons de SoA et méthodologies en anglais et en français.
 
 ## Structure du Répertoire

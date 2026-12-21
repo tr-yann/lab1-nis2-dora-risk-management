@@ -37,7 +37,7 @@ CONTROL_MAP = {
 }
 
 def analyze_terraform_state(filepath: str) -> list:
-    """Parses Terraform state and finds non-compliant resources."""
+    """Parse Terraform state and identify selected baseline control gaps."""
     findings = []
     state_path = Path(filepath)
     if not state_path.is_file():
@@ -157,7 +157,7 @@ def map_to_risks(findings: list, risk_filepath: str) -> list:
 
 def generate_report(findings: list, output_path: str):
     """Generates the executive GRC report."""
-    lines = ["# Automated Compliance Gap Report\n"]
+    lines = ["# Selected Baseline Control Findings\n"]
     
     if not findings:
         lines.append("**No findings against the limited baseline checks.** This is not proof of overall regulatory or security compliance.")
@@ -190,7 +190,7 @@ if __name__ == "__main__":
     risk_register_file = implementation_dir / "risk_register.yaml"
     report_file = implementation_dir / "gap_report.md"
 
-    print("Starting compliance scan...")
+    print("Starting selected baseline control checks...")
     raw_findings = analyze_terraform_state(tf_state_file)
     mapped_findings = map_to_risks(raw_findings, risk_register_file)
     generate_report(mapped_findings, report_file)

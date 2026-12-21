@@ -1,4 +1,4 @@
-# Automated Compliance Gap Report
+# Selected Baseline Control Findings
 
 **4 findings detected in the supplied demonstration dataset.**
 
