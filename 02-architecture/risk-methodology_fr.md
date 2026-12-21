@@ -6,7 +6,7 @@
 
 EBIOS RM (ANSSI) est la méthode nationale française de gestion des risques. L'ISO 27005:2022 fournit un modèle pour la gestion des risques mais ne prescrit pas de méthode spécifique. EBIOS RM est une instanciation valide de l'ISO 27005, largement reconnue en France et de plus en plus en Europe.
 
-**Décision :** Utiliser EBIOS RM comme méthode principale (contexte réglementaire français, reconnaissance par l'ANSSI), avec l'ISO 27005 comme cadre conceptuel pour la terminologie et le modèle de risque. Cela satisfait à la fois les attentes des autorités de supervision françaises et les normes internationales.
+**Décision :** Utiliser EBIOS RM comme méthode principale (contexte réglementaire français, reconnaissance par l'ANSSI), avec l'ISO 27005 comme cadre conceptuel pour la terminologie et le modèle de risque. Cette approche fournit une méthode structurée et une relation traçable avec l'ISO 27005. Son adéquation aux attentes de supervision doit toutefois être vérifiée pour l'entité, ses activités et les exigences applicables ; son utilisation ne garantit pas à elle seule la conformité.
 
 **Alternatives rejetées :**
 - ISO 27005 pure : trop abstraite, pas de structure d'atelier concrète.
