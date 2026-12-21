@@ -1,6 +1,6 @@
 [Read in English](soa-draft_en.md) | Version Française
 
-# Déclaration d'applicabilité (SoA) — Brouillon
+# Déclaration d'applicabilité (SoA) - Brouillon
 
 Cette SoA illustrative associe une sélection de contrôles de l'annexe A de l'ISO 27001:2022 à l'environnement du cas d'étude. DORA constitue le cadre sectoriel principal pour la gestion des risques TIC et des incidents de l'entité financière supposée relever de son champ d'application. Toute applicabilité résiduelle de NIS2 doit être déterminée séparément au regard de la classification de l'entité et de la transposition française.
 
