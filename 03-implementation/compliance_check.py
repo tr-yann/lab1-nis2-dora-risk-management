@@ -136,24 +136,32 @@ def map_to_risks(findings: list, risk_filepath: str) -> list:
             risk_controls = risk.get("controls", {})
             if not isinstance(risk_controls, dict):
                 raise ValueError("Risk controls must be an object.")
-            # Flatten all framework control lists for this risk.
-            all_risk_controls = []
+            # Validate every framework mapping, but compare ISO controls only
+            # with the ISO 27001 register field to avoid cross-framework collisions.
+            iso_controls = risk_controls.get("iso27001", [])
             for framework_list in risk_controls.values():
                 if not isinstance(framework_list, list):
                     raise ValueError("Each framework control mapping must be a list.")
-                all_risk_controls.extend(framework_list)
-            
-            # If the ISO 27001 control from our finding is in the risk, link them
+            if not all(isinstance(control, str) for control in iso_controls):
+                raise ValueError("ISO 27001 control mappings must contain strings.")
+
             for iso_ctrl in control_info.get("iso27001", []):
-                if iso_ctrl in all_risk_controls:
+                if iso_ctrl in iso_controls:
                     related_risks.append(f"{risk['id']} ({risk['title']})")
-                    break # Move to next risk
+                    break
 
         finding["frameworks"] = control_info
         finding["related_risks"] = related_risks
         mapped_findings.append(finding)
 
     return mapped_findings
+
+def _escape_markdown(value) -> str:
+    """Escape untrusted state/register values before inserting them into Markdown."""
+    text = str(value).replace("\r", " ").replace("\n", " ")
+    for character in ("\\", "`", "*", "_", "{", "}", "[", "]", "(", ")", "#", "+", "-", ".", "!", "|", "<", ">"):
+        text = text.replace(character, "\\" + character)
+    return text
 
 def generate_report(findings: list, output_path: str):
     """Generates the executive GRC report."""
@@ -167,8 +175,8 @@ def generate_report(findings: list, output_path: str):
         
         for f in findings:
             fw = f.get("frameworks", {})
-            lines.append(f"### Resource: `{f['resource']}`")
-            lines.append(f"**Issue:** {fw.get('description')} ({f['detail']})")
+            lines.append(f"### Resource: {_escape_markdown(f['resource'])}")
+            lines.append(f"**Issue:** {_escape_markdown(fw.get('description'))} ({_escape_markdown(f['detail'])})")
             lines.append(f"- **ISO 27001:** {', '.join(fw.get('iso27001', []))}")
             lines.append(f"- **NIST CSF 2.0:** {', '.join(fw.get('nist_csf', []))}")
             lines.append(f"- **NIS2 Art.21:** {', '.join(fw.get('nis2_art21', []))}")
@@ -177,7 +185,7 @@ def generate_report(findings: list, output_path: str):
             if f["related_risks"]:
                 lines.append(f"\n**Associated Register Risks:**")
                 for r in f["related_risks"]:
-                    lines.append(f"- 🔴 {r}")
+                    lines.append(f"- {_escape_markdown(r)}")
             lines.append("\n---\n")
 
     with open(output_path, "w", encoding="utf-8") as f:

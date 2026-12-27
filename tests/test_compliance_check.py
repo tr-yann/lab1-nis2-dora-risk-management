@@ -122,3 +122,48 @@ def test_risk_register_malformed_control_mapping_fails_closed(tmp_path):
         pass
     else:
         raise AssertionError("Malformed framework control mapping must fail validation")
+
+
+def test_risk_mapping_uses_iso_controls_only(tmp_path):
+    risk_path = tmp_path / "risks.yaml"
+    risk_path.write_text(
+        "risks:\n"
+        "  - id: R-NIST\n"
+        "    title: NIST-only control\n"
+        "    controls:\n"
+        "      nist_csf:\n"
+        "        - A.8.12\n"
+        "  - id: R-ISO\n"
+        "    title: ISO control\n"
+        "    controls:\n"
+        "      iso27001:\n"
+        "        - A.8.12\n",
+        encoding="utf-8",
+    )
+    finding = {"resource": "bucket", "issue": "public_s3_bucket", "detail": "public"}
+
+    mapped = MODULE.map_to_risks([finding], str(risk_path))
+
+    assert mapped[0]["related_risks"] == ["R-ISO (ISO control)"]
+
+
+def test_generated_report_escapes_untrusted_markdown_values(tmp_path):
+    report_path = tmp_path / "report.md"
+    findings = [{
+        "resource": "bucket [click](https://example.test)",
+        "detail": "<script>alert(1)</script>",
+        "frameworks": {
+            "description": "Public storage",
+            "iso27001": ["A.8.12"],
+            "nist_csf": [],
+            "nis2_art21": [],
+            "dora": [],
+        },
+        "related_risks": ["R-1 [click](https://example.test)"],
+    }]
+
+    MODULE.generate_report(findings, str(report_path))
+    report = report_path.read_text(encoding="utf-8")
+
+    assert "[click](" not in report
+    assert "<script>" not in report
