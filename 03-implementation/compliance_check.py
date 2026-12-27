@@ -158,11 +158,10 @@ def map_to_risks(findings: list, risk_filepath: str) -> list:
 
 def _escape_markdown(value) -> str:
     """Escape untrusted state/register values before inserting them into Markdown."""
-    text = str(value).replace("\\r", " ").replace("\\n", " ")
-    for character in ("\\\\", "`", "*", "_", "{", "}", "[", "]", "(", ")", "#", "+", "-", ".", "!", "|", "<", ">"):
-        text = text.replace(character, "\\\\" + character)
+    text = str(value).replace("\r", " ").replace("\n", " ")
+    for character in ("\\", "`", "*", "_", "{", "}", "[", "]", "(", ")", "#", "+", "-", ".", "!", "|", "<", ">"):
+        text = text.replace(character, "\\" + character)
     return text
-
 
 def generate_report(findings: list, output_path: str):
     """Generates the executive GRC report."""
