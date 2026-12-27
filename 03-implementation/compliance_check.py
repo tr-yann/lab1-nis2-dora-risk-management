@@ -136,18 +136,19 @@ def map_to_risks(findings: list, risk_filepath: str) -> list:
             risk_controls = risk.get("controls", {})
             if not isinstance(risk_controls, dict):
                 raise ValueError("Risk controls must be an object.")
-            # Flatten all framework control lists for this risk.
-            all_risk_controls = []
+            # Validate every framework mapping, but compare ISO controls only
+            # with the ISO 27001 register field to avoid cross-framework collisions.
+            iso_controls = risk_controls.get("iso27001", [])
             for framework_list in risk_controls.values():
                 if not isinstance(framework_list, list):
                     raise ValueError("Each framework control mapping must be a list.")
-                all_risk_controls.extend(framework_list)
-            
-            # If the ISO 27001 control from our finding is in the risk, link them
+            if not all(isinstance(control, str) for control in iso_controls):
+                raise ValueError("ISO 27001 control mappings must contain strings.")
+
             for iso_ctrl in control_info.get("iso27001", []):
-                if iso_ctrl in all_risk_controls:
+                if iso_ctrl in iso_controls:
                     related_risks.append(f"{risk['id']} ({risk['title']})")
-                    break # Move to next risk
+                    break
 
         finding["frameworks"] = control_info
         finding["related_risks"] = related_risks
