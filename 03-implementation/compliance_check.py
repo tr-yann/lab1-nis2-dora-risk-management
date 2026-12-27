@@ -156,6 +156,14 @@ def map_to_risks(findings: list, risk_filepath: str) -> list:
 
     return mapped_findings
 
+def _escape_markdown(value) -> str:
+    """Escape untrusted state/register values before inserting them into Markdown."""
+    text = str(value).replace("\\r", " ").replace("\\n", " ")
+    for character in ("\\\\", "`", "*", "_", "{", "}", "[", "]", "(", ")", "#", "+", "-", ".", "!", "|", "<", ">"):
+        text = text.replace(character, "\\\\" + character)
+    return text
+
+
 def generate_report(findings: list, output_path: str):
     """Generates the executive GRC report."""
     lines = ["# Selected Baseline Control Findings\n"]
@@ -168,8 +176,8 @@ def generate_report(findings: list, output_path: str):
         
         for f in findings:
             fw = f.get("frameworks", {})
-            lines.append(f"### Resource: `{f['resource']}`")
-            lines.append(f"**Issue:** {fw.get('description')} ({f['detail']})")
+            lines.append(f"### Resource: {_escape_markdown(f['resource'])}")
+            lines.append(f"**Issue:** {_escape_markdown(fw.get('description'))} ({_escape_markdown(f['detail'])})")
             lines.append(f"- **ISO 27001:** {', '.join(fw.get('iso27001', []))}")
             lines.append(f"- **NIST CSF 2.0:** {', '.join(fw.get('nist_csf', []))}")
             lines.append(f"- **NIS2 Art.21:** {', '.join(fw.get('nis2_art21', []))}")
@@ -178,7 +186,7 @@ def generate_report(findings: list, output_path: str):
             if f["related_risks"]:
                 lines.append(f"\n**Associated Register Risks:**")
                 for r in f["related_risks"]:
-                    lines.append(f"- 🔴 {r}")
+                    lines.append(f"- {_escape_markdown(r)}")
             lines.append("\n---\n")
 
     with open(output_path, "w", encoding="utf-8") as f:
