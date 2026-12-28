@@ -1,3 +1,4 @@
+from datetime import date
 from pathlib import Path
 
 import pytest
@@ -90,3 +91,11 @@ def test_portfolio_summary_requires_unique_validated_results(tmp_path):
     }
     with pytest.raises(ValueError, match="at least one"):
         summarise_risk_governance([])
+
+
+def test_repository_risk_register_passes_governance_integrity_checks():
+    register = Path(__file__).parents[1] / "03-implementation" / "risk_register.yaml"
+    results = assess_risk_register(str(register), risk_appetite=8, as_of=date(2026, 12, 28))
+    summary = summarise_risk_governance(results)
+    assert summary["total_risks"] == 30
+    assert summary["above_appetite"] + summary["within_appetite"] == 30
