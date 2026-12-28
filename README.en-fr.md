@@ -29,7 +29,7 @@ This fictional case study assumes a French mid-sized financial entity (investmen
 
 ## Additional language resource / Ressource linguistique complémentaire
 
-- [Automated gap report (EN)](03-implementation/gap_report.md)
+- [Automated gap report (EN)]([English](03-implementation/gap_report.en.md) | [Français](03-implementation/gap_report.fr.md))
 - [Rapport automatisé des écarts (FR)](03-implementation/gap_report.fr.md)
 
 
