@@ -42,7 +42,7 @@ EBIOS RM (ANSSI) is the French national risk management method. ISO 27005:2022 p
 
 **Likelihood** (1-4): based on threat capability, exposure, existing controls
 **Impact** (1-4): based on NIS2/DORA/GDPR consequences (regulatory, financial, reputational, operational)
-**Risk level** = Likelihood × Impact (1-16)
+**Risk level** = Likelihood x Impact (1-16)
 
 - 1-4: Low (accept)
 - 5-8: Medium (monitor, treat if cost-effective)
