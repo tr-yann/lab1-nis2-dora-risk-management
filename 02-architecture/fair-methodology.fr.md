@@ -1,4 +1,4 @@
-[Read in English](fair-methodology_en.md) | Version Française
+[Read in English](fair-methodology.en.md) | Version Française
 
 # Analyse quantitative des risques (méthode FAIR)
 

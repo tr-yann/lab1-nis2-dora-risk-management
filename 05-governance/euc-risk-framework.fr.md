@@ -1,4 +1,4 @@
-[Read in English](euc-risk-framework_en.md) | Version Française
+[Read in English](euc-risk-framework.en.md) | Version Française
 
 # Cadre de gouvernance des EUC (End User Computing)
 

@@ -1,4 +1,4 @@
-[Read in English](soa-draft_en.md) | Version Française
+[Read in English](soa-draft.en.md) | Version Française
 
 # Déclaration d'applicabilité (SoA) - Brouillon
 

@@ -1,4 +1,4 @@
-[Version française](executive-risk-oversight-pack_fr.md)
+[Version française](executive-risk-oversight-pack.fr.md)
 
 # Executive Cyber Risk Oversight Pack
 

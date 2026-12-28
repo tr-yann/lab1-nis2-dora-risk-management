@@ -1,4 +1,4 @@
-﻿# Lab 1: DORA and NIS2 Risk Management & Cross-Framework Control Mapping
+# Lab 1: DORA and NIS2 Risk Management & Cross-Framework Control Mapping
 
 [English](#english-version) | [Français](#french-version)
 
@@ -24,13 +24,13 @@ This fictional case study assumes a French mid-sized financial entity (investmen
 
 ## Incident reporting evidence / Preuves de déclaration des incidents
 
-- [Incident reporting evidence (EN)](04-operations/incident-reporting-evidence_en.md)
-- [Preuves de déclaration des incidents (FR)](04-operations/preuves-declaration-incidents_fr.md)
+- [Incident reporting evidence (EN)](04-operations/incident-reporting-evidence.en.md)
+- [Preuves de déclaration des incidents (FR)](04-operations/preuves-declaration-incidents.fr.md)
 
 ## Additional language resource / Ressource linguistique complémentaire
 
 - [Automated gap report (EN)](03-implementation/gap_report.md)
-- [Rapport automatisé des écarts (FR)](03-implementation/gap_report_fr.md)
+- [Rapport automatisé des écarts (FR)](03-implementation/gap_report.fr.md)
 
 
 ---
@@ -81,15 +81,15 @@ The Python checker evaluates a limited set of Terraform-state signals: public S3
 
 ## Advanced threat and resilience assurance / Assurance des menaces et de la résilience
 
-- [Advanced threat and resilience assurance (EN/FR)](docs/ADVANCED_THREAT_AND_RESILIENCE_ASSURANCE_EN_FR.md)
+- [Advanced threat and resilience assurance (EN/FR)](docs/ADVANCED_THREAT_AND_RESILIENCE_ASSURANCE.en-fr.md)
 
 ## Risk-register governance assurance / Assurance du registre des risques
 
-- [Risk-register governance assurance methodology (EN/FR)](05-governance/risk-register-governance-assurance_en_fr.md)
+- [Risk-register governance assurance methodology (EN/FR)](05-governance/risk-register-governance-assurance.en-fr.md)
 - [Risk scoring, treatment and appetite validation](03-implementation/risk_governance.py)
 - [Automated governance tests](tests/test_risk_governance.py)
 
 ## Executive leadership deliverables
 
-- [Executive cyber risk oversight pack (EN)](05-governance/executive-risk-oversight-pack_en.md)
-- [Dossier de pilotage exécutif des risques cyber (FR)](05-governance/executive-risk-oversight-pack_fr.md)
+- [Executive cyber risk oversight pack (EN)](05-governance/executive-risk-oversight-pack.en.md)
+- [Dossier de pilotage exécutif des risques cyber (FR)](05-governance/executive-risk-oversight-pack.fr.md)

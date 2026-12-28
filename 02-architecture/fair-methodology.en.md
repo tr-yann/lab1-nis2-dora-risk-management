@@ -1,4 +1,4 @@
-[Lire en Français](fair-methodology_fr.md) | English Version
+[Lire en Français](fair-methodology.fr.md) | English Version
 
 # Quantitative Risk Analysis (FAIR Methodology)
 
