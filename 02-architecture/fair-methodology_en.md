@@ -13,14 +13,14 @@ The following figures are placeholders for demonstrating the calculation only. T
 - Illustrative TEF: 2 threat events per year.
 - Illustrative vulnerability: 0.5.
 - Illustrative LEF: 1 loss event per year.
-- Illustrative primary loss: €500,000.
-- Illustrative secondary loss: €1,500,000.
-- Illustrative total loss magnitude: €2,000,000.
-- Illustrative annualised loss exposure: €2,000,000.
+- Illustrative primary loss: EUR 500,000.
+- Illustrative secondary loss: EUR 1,500,000.
+- Illustrative total loss magnitude: EUR 2,000,000.
+- Illustrative annualised loss exposure: EUR 2,000,000.
 
-The €1.5 million secondary-loss estimate is not a forecast of a GDPR fine or customer churn. Regulatory penalties depend on the facts, applicable law, supervisory assessment and statutory criteria; reputational and customer losses require their own evidence and assumptions.
+The EUR 1.5 million secondary-loss estimate is not a forecast of a GDPR fine or customer churn. Regulatory penalties depend on the facts, applicable law, supervisory assessment and statutory criteria; reputational and customer losses require their own evidence and assumptions.
 
 ## Investment decision
-Do not claim that a €200,000 IAM investment will reduce annualised loss exposure by €1.5 million unless a documented before/after model supports that estimate. Compare the same risk scenarios and time horizon, disclose uncertainty and sensitivity, include implementation and operating costs, and distinguish modelled risk reduction from realised cash savings.
+Do not claim that a EUR 200,000 IAM investment will reduce annualised loss exposure by EUR 1.5 million unless a documented before/after model supports that estimate. Compare the same risk scenarios and time horizon, disclose uncertainty and sensitivity, include implementation and operating costs, and distinguish modelled risk reduction from realised cash savings.
 
 A defensible Board paper should retain the input sources, assumptions, ranges, control-effectiveness rationale, model version, analyst and review date.
