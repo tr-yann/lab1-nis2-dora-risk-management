@@ -1,4 +1,4 @@
-# lab1-nis2-dora-risk-management — Dual-door pathway application / Application aux parcours des deux portes
+# lab1-nis2-dora-risk-management - Dual-door pathway application / Application aux parcours des deux portes
 
 **Professional identity / Identité professionnelle:** A primary; B supporting.
 
