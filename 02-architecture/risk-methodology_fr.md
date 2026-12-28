@@ -42,7 +42,7 @@ EBIOS RM (ANSSI) est la méthode nationale française de gestion des risques. L'
 
 **Probabilité** (1-4) : basée sur la capacité de la menace, l'exposition, les contrôles existants.
 **Impact** (1-4) : basé sur les conséquences NIS2/DORA/RGPD (réglementaire, financier, réputationnel, opérationnel).
-**Niveau de risque** = Probabilité × Impact (1-16)
+**Niveau de risque** = Probabilité x Impact (1-16)
 
 - 1-4 : Faible (accepter)
 - 5-8 : Moyen (surveiller, traiter si rentable)
