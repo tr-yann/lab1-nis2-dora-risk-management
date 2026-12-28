@@ -23,7 +23,9 @@ class RiskGovernanceResult:
     framework_coverage: tuple[str, ...]
 
 
-def assess_risk_register(filepath: str, risk_appetite: int = 8) -> list[RiskGovernanceResult]:
+def assess_risk_register(
+    filepath: str, risk_appetite: int = 8, as_of: date | None = None
+) -> list[RiskGovernanceResult]:
     """Validate register integrity and classify residual exposure against appetite.
 
     Scores are the supplied qualitative 1-5 likelihood x impact convention.
@@ -31,6 +33,9 @@ def assess_risk_register(filepath: str, risk_appetite: int = 8) -> list[RiskGove
     """
     if isinstance(risk_appetite, bool) or not isinstance(risk_appetite, int) or not 1 <= risk_appetite <= 25:
         raise ValueError("risk_appetite must be an integer from 1 to 25")
+    if as_of is not None and not isinstance(as_of, date):
+        raise ValueError("as_of must be a date")
+    assessment_date = as_of or date.today()
     path = Path(filepath)
     if not path.is_file():
         raise FileNotFoundError(f"Risk register not found: {path}")
@@ -65,7 +70,7 @@ def assess_risk_register(filepath: str, risk_appetite: int = 8) -> list[RiskGove
         if not 0 <= row["residual_risk"] <= inherent:
             raise ValueError(f"{risk_id}: residual_risk must be between 0 and inherent risk")
         treatment = row.get("treatment")
-        if treatment not in TREATMENTS:
+        if not isinstance(treatment, str) or treatment not in TREATMENTS:
             raise ValueError(f"{risk_id}: unsupported treatment decision")
         if treatment == "accept":
             acceptance = row.get("risk_acceptance")
@@ -78,7 +83,7 @@ def assess_risk_register(filepath: str, risk_appetite: int = 8) -> list[RiskGove
                 expiry = date.fromisoformat(acceptance["expires_on"])
             except ValueError as exc:
                 raise ValueError(f"{risk_id}: expires_on must be an ISO date") from exc
-            if expiry <= date.today():
+            if expiry <= assessment_date:
                 raise ValueError(f"{risk_id}: risk acceptance is expired or due for review")
 
         controls = row.get("controls")
