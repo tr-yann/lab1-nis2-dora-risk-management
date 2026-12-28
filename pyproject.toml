@@ -5,4 +5,5 @@ exclude = [".git", ".venv", "venv", "build", "dist"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+pythonpath = ["03-implementation"]
 addopts = "-ra"

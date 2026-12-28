@@ -83,6 +83,12 @@ The Python checker evaluates a limited set of Terraform-state signals: public S3
 
 - [Advanced threat and resilience assurance (EN/FR)](docs/ADVANCED_THREAT_AND_RESILIENCE_ASSURANCE_EN_FR.md)
 
+## Risk-register governance assurance / Assurance du registre des risques
+
+- [Risk-register governance assurance methodology (EN/FR)](05-governance/risk-register-governance-assurance_en_fr.md)
+- [Risk scoring, treatment and appetite validation](03-implementation/risk_governance.py)
+- [Automated governance tests](tests/test_risk_governance.py)
+
 ## Executive leadership deliverables
 
 - [Executive cyber risk oversight pack (EN)](05-governance/executive-risk-oversight-pack_en.md)
