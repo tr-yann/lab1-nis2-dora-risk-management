@@ -13,14 +13,14 @@ Les chiffres ci-dessous sont uniquement des valeurs fictives destinées à illus
 - TEF illustrative : 2 événements de menace par an.
 - Vulnérabilité illustrative : 0,5.
 - LEF illustrative : 1 événement de perte par an.
-- Perte primaire illustrative : 500 000  EUR.
-- Perte secondaire illustrative : 1 500 000  EUR.
-- Magnitude totale illustrative : 2 000 000  EUR.
-- Exposition annuelle illustrative aux pertes : 2 000 000  EUR.
+- Perte primaire illustrative : 500 000 EUR.
+- Perte secondaire illustrative : 1 500 000 EUR.
+- Magnitude totale illustrative : 2 000 000 EUR.
+- Exposition annuelle illustrative aux pertes : 2 000 000 EUR.
 
 L'estimation de 1,5 million d'euros de pertes secondaires ne constitue pas une prévision d'amende RGPD ni de perte de clientèle. Les sanctions réglementaires dépendent des faits, du droit applicable, de l'évaluation de l'autorité et des critères légaux ; les pertes réputationnelles et commerciales nécessitent leurs propres preuves et hypothèses.
 
 ## Décision d'investissement
-Ne pas affirmer qu'un investissement IAM de 200 000  EUR réduira l'exposition annuelle aux pertes de 1,5 million d'euros sans modèle documenté avant/après étayant cette estimation. Comparer les mêmes scénarios de risque et le même horizon temporel, exposer les incertitudes et sensibilités, inclure les coûts de mise en œuvre et d'exploitation, et distinguer la réduction du risque modélisée des économies de trésorerie réellement constatées.
+Ne pas affirmer qu'un investissement IAM de 200 000 EUR réduira l'exposition annuelle aux pertes de 1,5 million d'euros sans modèle documenté avant/après étayant cette estimation. Comparer les mêmes scénarios de risque et le même horizon temporel, exposer les incertitudes et sensibilités, inclure les coûts de mise en œuvre et d'exploitation, et distinguer la réduction du risque modélisée des économies de trésorerie réellement constatées.
 
 Un dossier défendable pour le Conseil doit conserver les sources d'entrée, hypothèses, fourchettes, justification de l'efficacité des contrôles, version du modèle, analyste et date de revue.
