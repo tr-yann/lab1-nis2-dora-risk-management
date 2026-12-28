@@ -3,7 +3,7 @@
 # Context: NIS2/DORA-Ready Risk Management for a French Financial Entity
 
 ## Business Problem
-A fictional French mid-sized investment firm (~250 employees, ~€40M revenue) is used as the case study. The firm is assumed to fall within DORA's scope and may also be identified as an essential or important entity under the French rules transposing NIS2. Its ICT risk-management and ICT incident-reporting framework must therefore be designed around DORA as the sector-specific legal act for overlapping requirements. The relevant residual NIS2 obligations and national coordination arrangements must be assessed separately; the scenario does not assume that NIS2 Articles 21 and 23 apply cumulatively to the same DORA-covered requirements.
+A fictional French mid-sized investment firm (~250 employees, ~EUR 40M revenue) is used as the case study. The firm is assumed to fall within DORA's scope and may also be identified as an essential or important entity under the French rules transposing NIS2. Its ICT risk-management and ICT incident-reporting framework must therefore be designed around DORA as the sector-specific legal act for overlapping requirements. The relevant residual NIS2 obligations and national coordination arrangements must be assessed separately; the scenario does not assume that NIS2 Articles 21 and 23 apply cumulatively to the same DORA-covered requirements.
 
 The firm has no formal risk management framework. The board requires a defensible risk register and control mapping before the next supervisory review. The competent authority and applicable supervisory route must be confirmed for the firm's actual authorisation and activities; ACPR/AMF references are illustrative, not a legal determination.
 
